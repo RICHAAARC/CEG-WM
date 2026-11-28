@@ -1,0 +1,91 @@
+GDS v2.1 soft-group readback stage 1, frozen protocol 2026-11-28
+
+User authorization: preserve generation/carrier/16 groups/address map/geometry
+score. Compare A nearest-code hard group, B full-codebook group-weight argmax,
+C full 16 group weights in the same score. No training, generation or attacks.
+This delivery implements stage 1 ONLY. A favourable result allows review and
+preparation of stage 2 full clean search, not automatic new-source generation.
+Image quality remains record-only, not an entry gate. All existing 48 images
+have been inspected repeatedly: ALL results here are development diagnostics.
+Original train/dev/heldout names are retained for traceability, not renewed
+independent-confirmation status.
+
+Cache inventory: previous readback.npz archives contain predicted_token,
+predicted_group, true_token_rank, true_minus_nearest_distance only. These do not
+reconstruct all candidate distances. This job therefore performs at most one
+additional frozen encode per existing RGB (48 maximum). It saves actual encoded
+features (~24 MiB uncompressed total), the public codebook (~2 MiB), and A/B/C
+group fields. Stage 2 can consume the fields without any encoder forward.
+An unexpected feature/distance cache in the original archives stops for review
+rather than silently ignoring it or interpreting an undocumented cache schema.
+
+Frozen weights: original VQ checkpoint/revision, float32, eval, no gradients;
+exactly the previous native Euclidean torch.cdist and official quantizer. Same
+RGB x/127.5-1, no resize/warp. Checkpoint hashes and helper source identities must
+match previous readback; missing weights stop. Every new native A index must
+match its saved previous A index; disagreement stops, with no automatic retry,
+to avoid conflating numeric/runtime drift with the readout change.
+
+Full 4096 candidates, no top-k truncation. For pixel/Token position i, distances
+d_ic are native Euclidean distances. On the four predeclared dev N/B0 images
+(g1-003, g1-006), compute s=median_i(d_i,(2)-d_i,(1)), including zero ties.
+If s<=1e-12 or nonfinite, stop; no alternate scale search. Global candidates
+T in {0.25,0.5,1,2,4}. For every group b:
+w_ib(T)=sum_{c:g(c)=b} exp(-(d_ic-min_c d_ic)/(s*T)) / sum_c exp(...).
+Use stable float64 grouped log-sum-exp. The same global s and T are used for
+every image, method and position. Subtracting min is a numerical shift, not a
+per-image temperature. Weights are normalized distance scores, NOT a calibrated
+posterior probability claim.
+
+Select ONE T by minimum actual-Token-group log loss on the four dev N/B0 images:
+first average the two arms within each source, then average the two sources.
+Ties within 1e-12 choose smaller T. Original Tokens enter ONLY calibration labels
+and offline scoring, never the blind readout, candidate selection or correction.
+Ideal address labels, geometry scores and known failed images do not select T.
+Save the full five-row calibration table and frozen selection before any geometry
+scoring. No temperature extension, per-image tuning, or selecting a geometric
+winner among temperatures. Do not score other temperatures on noncalibration data.
+
+A_i=onehot(g(native_index_i)). B_i=onehot(argmax_b w_ib). C_i=w_i.
+B and C have identical class predictions by definition; their accuracy/BA are
+not separate classification gains. Only C preserves nonwinning evidence in
+geometry accumulation. Classification metrics use 32x32 sites; for the existing
+clean geometry score repeat each site's group field into 2x2 of the 64x64 grid.
+No new interpolation, spatial smoothing, group mapping or score normalization.
+
+Report all 48 images/all arms: group accuracy/BA, C group log loss, confusion,
+five candidate calibration losses, chosen s/T, and ideal/A/B/C clean margins
+against the original eight identity alternatives. Report rankings, ties and
+new/lost positive comparisons, not just raw score amplitudes across differently
+sharp fields. Use 1e-12 sign tolerance, recording |margin|<=tol as unresolved.
+Ideal means ACTUAL original Token group field, not the perfect address template.
+
+Fixed preliminary stage-2 review rule (development decision, not a paper threshold):
+On P from six NONcalibration sources, C must reduce the number of reader-induced
+reversals (ideal margin>tol, read margin<=tol) relative to A, and increase the
+number of sources where identity beats all eight alternatives. Additionally no
+P source anywhere among the eight may change from A-all-positive to C-not-all-
+positive. Any lost all-positive image in another synchronized arm (B0/B1/B2/P-E)
+requires review and prevents automatic eligibility. N is reported separately;
+an identity win on N is neither a calibrated watermark positive nor an FPR result.
+B is an explanatory control, not an automatically selectable backup if C fails.
+If conditions fail, or only classification improves, stop this readout revision
+and review; do not scan more temperatures, pick successful sources, change the
+template or start new generation. If they pass, freeze settings and prepare a
+SEPARATE full-clean-search notebook after reviewing this output. This notebook
+never launches that search or stage 3. Source/pair counts remain correlated.
+
+Stage 2, conditional future work: reuse group fields and the original coarse
+500-candidate, four-peak/two-refinement search (<=1148 scores), original range,
+support>=.60, distance<=8 near-peak rule and score. Compare original actual Token
+field with A/B/C. No calibrated gate/FPR claim. Stage 3's new sources/attacks are
+not executed or delivered here. Error/support-area correlation may be diagnosed,
+but changing score normalization would require a distinct version.
+
+Input G1/g2a/native-VQ directories remain read-only. New output fixed at
+gds-v21/runs/soft-group-read-existing-g1-v1; no overwrite/resume/retry. Save each
+unit's features/fields, hashes, ledger and failures to Drive. 30-minute job cap
+including model loading, excluding environment install. Review ZIP excludes raw
+features/codebook; these remain separately on Drive. No user image or private
+experiment data is embedded in published code. Runtime failure retains fixed
+48-unit denominator. No actual soft-read experiment has been run at delivery.
