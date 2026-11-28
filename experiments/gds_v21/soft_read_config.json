@@ -1,0 +1,23 @@
+{
+  "stage": "GDS_SOFT_GROUP_READ_STAGE1",
+  "revision": "3f796fb49ee559370dc638dea1d8116af131d993",
+  "model_id": "microsoft/vq-diffusion-ithq",
+  "temperatures": [0.25, 0.5, 1.0, 2.0, 4.0],
+  "distance": "native torch.cdist Euclidean; not squared",
+  "scale": "median nearest/second-nearest distance gap across four calibration images, including zeros",
+  "scale_floor": 1e-12,
+  "calibration_sources": ["g1-003", "g1-006"],
+  "calibration_arms": ["N", "B0"],
+  "selection": "mean per-source actual-group log loss; tie within 1e-12 selects smallest T",
+  "selection_tie_tolerance": 1e-12,
+  "comparison_sign_tolerance": 1e-12,
+  "max_encoder_forwards": 48,
+  "max_run_seconds": 1800,
+  "candidate_count": 4096,
+  "new_generations": 0,
+  "training_steps": 0,
+  "attacks": 0,
+  "full_geometry_search": false,
+  "automatic_stage2": false,
+  "automatic_stage3": false
+}
