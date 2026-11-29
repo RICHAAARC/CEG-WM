@@ -1,0 +1,32 @@
+{
+  "schema": "angle-sync-single-site-v1",
+  "model_id": "stabilityai/stable-diffusion-3.5-medium",
+  "model_revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80",
+  "image_size": 512,
+  "patch_size": 96,
+  "channel_angles": [-10, 0, 10],
+  "template_seed": 29112026,
+  "attack_angles": [-15, -12, -10, -7, -5, -2, 0, 2, 5, 7, 10, 12, 15],
+  "generation_steps": 40,
+  "guidance_scale": 4.5,
+  "max_sequence_length": 256,
+  "optimization_steps": 200,
+  "learning_rate": 0.01,
+  "latent_delta_cap": 0.15,
+  "target_patch_rms": 0.025,
+  "patch_loss_weight": 16.0,
+  "latent_loss_weight": 0.001,
+  "checkpoint_every": 20,
+  "highpass_sigma": 1.5,
+  "score_threshold": 0.12,
+  "identity_margin": 0.02,
+  "localization_tolerance_px": 3.0,
+  "peak_tolerance_deg": 2.0,
+  "psnr_min_db": 38.0,
+  "sources": [
+    {"id": "source01", "seed": 2026112901, "prompt": "A documentary photograph of a red ceramic teapot on a pale wooden table beside a window, soft daylight, realistic detail, no text."},
+    {"id": "source02", "seed": 2026112902, "prompt": "A landscape photograph of a mountain lake and pine forest beneath a cloudy sky, natural colors, realistic detail, no text."},
+    {"id": "source03", "seed": 2026112903, "prompt": "A street photograph of a brick building with bicycles and green plants, afternoon light, realistic detail, no text."},
+    {"id": "source04", "seed": 2026112904, "prompt": "A close-up photograph of an orange cat resting on a woven blanket, soft indoor light, realistic detail, no text."}
+  ]
+}
