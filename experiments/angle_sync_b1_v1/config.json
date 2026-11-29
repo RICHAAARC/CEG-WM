@@ -1,0 +1,14 @@
+{
+  "schema": "ceg-angle-sync-b1-readers-v1",
+  "expected_source_run_id": "bbc0aff48318fe805c79",
+  "readers": ["original", "group_normalized", "regularized_whitening"],
+  "ring_bounds": [0.58, 0.685, 0.79, 0.895, 1.0],
+  "variance_floor_fraction": 0.05,
+  "weight_ratio_min": 0.25,
+  "weight_ratio_max": 4.0,
+  "group_shrink_to_global": 0.25,
+  "diagonal_shrink_to_group": 0.75,
+  "smoothing_kernel": 3,
+  "baseline_replay_atol": 0.00001,
+  "selection": "report_all_no_automatic_winner"
+}
