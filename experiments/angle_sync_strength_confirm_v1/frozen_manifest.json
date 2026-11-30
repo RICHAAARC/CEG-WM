@@ -1,0 +1,33 @@
+{
+  "payload_sha256": "0691b1df8d7ecd2e9289a66c94509e75b3cf04cf260daab04f795eda063ddaf5",
+  "source_notebook": "CEG_WM_AngleSync_Strength_NoMSE_Colab.ipynb",
+  "files": {
+    "frozen_joint/baseline/frozen/core.py": "9e8b6fbc0bfede0a6b980681c92e6a1f6c29467333a00d096a28bbddeba046ab",
+    "frozen_joint/baseline/frozen/runtime.py": "93193923c675b8f7fbb5faca00970ad2fc5dff7452fb1cfb1848bb3ecc40410d",
+    "frozen_joint/baseline/frozen/run.py": "053fff18b9f4d86312eda7c0d531726ccba7f3ef6c58eb4cd8b004a6febdf1fe",
+    "frozen_joint/baseline/frozen/config.json": "e05f719d14cc77d9366b74b11200e3dc131a1cda01484be9a00b6a003869a402",
+    "frozen_joint/baseline/frozen/stage_a.py": "47d5f7dbfe6ebfa352d1ea74f4ffc22a287598fb3ff115b20f0d5fc27526574d",
+    "frozen_joint/baseline/frozen/stage_b.py": "d4ee67aefa074ff09d91d29cd8ccd9ed3489796d8f5aa86a2a92c66effe4e171",
+    "frozen_joint/baseline/frozen/stage_b_config.json": "4fd6feebd25c936142692e8f4ee35b41672b4399c157f843b76fb03f15bbb9b9",
+    "frozen_joint/baseline/frozen/scene_roster.py": "c9b313caa4854b3b5e02769ce9d99862ab408fbc81a4954e700a3b8fca7d9ae0",
+    "frozen_joint/baseline/frozen/cegwm/__init__.py": "d2510335d2e2f238382ee442d21ac544ad5c61e46d36ac5dec024ee0c8715093",
+    "frozen_joint/baseline/frozen/cegwm/method/__init__.py": "b6a980264ee358f1d3a1ec37682ff933b0e32c34e37275a9b3e220a70897b5fa",
+    "frozen_joint/baseline/frozen/cegwm/method/hf.py": "4557143ede45c9f2fe6fd6ad7c1ba8ad3c068758fb9bc69c63b747d77c5bf46d",
+    "frozen_joint/baseline/frozen/cegwm/method/lf.py": "a0f61ac68aa52e33ed4edf540510ecdbad6f8c27a4e403bd51433b1b9e25891a",
+    "frozen_joint/baseline/frozen/cegwm/method/frequency.py": "6ce9a6d787fd294ac9eca5be9c8bf46608ba31fe9f3cbc034b90f2c023e188c6",
+    "frozen_joint/baseline/frozen/cegwm/runtime/__init__.py": "76ec8622757573eceda955675cd6ee8deb016761d616251cbcaca9848010a50d",
+    "frozen_joint/baseline/frozen/cegwm/runtime/observation.py": "64a08062c6cd8f4cbbbd9c04f1851bac8c7cefbe9a59563deda23570f75c8bc2",
+    "frozen_joint/baseline/frozen/cegwm/runtime/diffusers_sd35.py": "2d91c814f9f954d12280297cd7e0baca64f90a1900d80fb3bdd0ba62232767c9",
+    "frozen_joint/baseline/frozen/cegwm/shared/__init__.py": "fd037d0006d167e474369428e3708c75124a2ba022903240172dd7fcefe338d3",
+    "frozen_joint/baseline/frozen/cegwm/shared/bands.py": "baf9afaa5ad320dd8ba5c66b406ca23a1930cee8cae00c6d819da45cfd2f8ee1",
+    "frozen_joint/baseline/frozen/cegwm/shared/keys.py": "850bb9d1e62c7ab9d6547bd4446ed71e2dd4b833c7ef2277a2bc03bc02f3bc9e",
+    "frozen_joint/baseline/frozen/cegwm/shared/numerics.py": "6d9c64f3baf35560058175cfe61bbfd815e8e14ac87b5600329ed6e60af045dd",
+    "frozen_joint/baseline/frozen/cegwm/shared/prg.py": "2ecd87d3c5757e37aa934a74f6d5ec2937cb3085679f9513a007a1bbc7687f82",
+    "frozen_joint/baseline/run_loop.py": "1f379743b7302a3e62f4e1c7a9d7eac6d0f3012f962f42d45c04efbc02d91dc6",
+    "frozen_joint/baseline/config.json": "97525a3c39e90082867c6be06abb28356fc4de7ee9dfd0553197c6de48830c34",
+    "frozen_joint/run_joint.py": "9152481a172a594471a8cd5830e35dd7f42269becaa49ed1657ce0f6e0d9489e",
+    "frozen_joint/config.json": "c43b7e7e56527e83a9cec660610aeacf022a0c0858eccb3c2af33cd0e8d28c21",
+    "run_strength.py": "de291712a48cef0e859b1ce6b5fb85f42ec9a531d94217abc21405e963782444",
+    "config.json": "5ec6144e1c8fa030ea4c1ab09a6c0538bf5c99ee4a66d36e54196f76d351ef86"
+  }
+}

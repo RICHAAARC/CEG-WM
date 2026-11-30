@@ -1,0 +1,26 @@
+{
+  "stage": "joint_048_fixed16_independent_confirmation_v1",
+  "development_run_id": "a046a31ccf045d1c3505",
+  "relative_l2": 0.048,
+  "pixel_mse_weight": 0,
+  "updates_per_source": 16,
+  "source_seed_start": 2026120500,
+  "scenes": [
+    "a yellow forklift beside wooden crates in a warehouse",
+    "a microscope and glass slides on a laboratory bench",
+    "a white ceramic sink with a chrome faucet in a tiled bathroom",
+    "a peacock displaying its feathers beside a stone wall",
+    "a heap of polished red apples inside a wicker basket",
+    "an abandoned basketball hoop above cracked asphalt",
+    "a close-up of a mechanical sewing machine stitching blue fabric",
+    "a wild boar walking through a damp fern forest",
+    "a row of surfboards leaning against a beach hut",
+    "a stainless steel espresso machine in a quiet cafe",
+    "a field of golden sunflowers beneath an overcast sky",
+    "a harbor crane lifting a shipping container at dusk"
+  ],
+  "C0_rule": "all 12 sources must meet the same nominal clean/oracle readability checks before any C1",
+  "quality_gate": "human naturalness review; no numeric similarity gate",
+  "fine_angle_refinement_enabled": false,
+  "automatic_expansion": false
+}
