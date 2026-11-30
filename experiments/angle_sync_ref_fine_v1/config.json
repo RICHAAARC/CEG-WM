@@ -1,0 +1,14 @@
+{
+  "stage": "saved_048_zero_reference_fine_v1",
+  "source_run": "/content/drive/MyDrive/CEG-WM/angle-sync-strength-v1/runs/a046a31ccf045d1c3505",
+  "route": "no_mse_048",
+  "source_ids": ["new01", "new02", "new03", "new04"],
+  "attack_angles": [0, 10, 9, 11],
+  "offsets": [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2],
+  "tie_atol": 0,
+  "baseline_replay_atol": 0.00001,
+  "fine_score": "reference_score_minus_max_other_34_geometry_scores",
+  "boundary_policy": "reject_without_retry",
+  "coarse_reject_policy": "retain_without_search",
+  "automatic_expansion": false
+}
