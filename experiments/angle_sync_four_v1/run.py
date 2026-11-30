@@ -116,9 +116,9 @@ def all_evaluated(root,routes,rows):
 def run_r(root,source,cfg,identity,synthetic=False):
     source_record=valid_source_b(source,cfg,synthetic)
     if all_evaluated(root,('R_original','R'),[r for r in identity['sources'] if r['split']=='pilot_dev']):return
+    public=load_tensor(root/'public'/'empty.pt')
     rt=(ToyRuntime if synthetic else Runtime)(cfg,transformer=True)
     bank=carrier_bank(cfg,rt.device)
-    public=load_tensor(root/'public'/'empty.pt')
     if synthetic:sigma=.003
     else:
         sch=schedule(a.read(source/'scheduler.json'));sigma=float(sch.sigmas[19])
@@ -211,6 +211,8 @@ def optimize_w(rt,cache,channel,cfg,dest,train_bank):
 
 def run_cw(root,cfg,identity,synthetic=False):
     if all_evaluated(root,('CW_original','C','W'),[r for r in identity['sources'] if r['split']=='pilot_dev']):return
+    if not any((root/'sources'/r['id']/'cache.pt').exists() for r in identity['sources'] if r['split']=='pilot_dev'):
+        raise FileNotFoundError('CW not executed: no pilot writer caches; inspect prepare.log and preparation_progress.json')
     rt=(ToyRuntime if synthetic else Runtime)(cfg,transformer=True)
     hf=carrier_bank(cfg,rt.device);cbank=carrier_bank(cfg,rt.device,'C');train=carrier_bank(cfg,rt.device,training=True)
     assets=a.asset_view(a.ToyVAE(),a.ToyProcessor()) # Only HF carrier construction/projection uses these placeholders.
@@ -309,6 +311,8 @@ def train_l(rt,root,cfg,identity,kind):
 
 def run_l(root,cfg,identity,synthetic=False):
     if all_evaluated(root,('L_fixed','L'),[r for r in identity['sources'] if r['split']!='train']):return
+    missing=[r['id'] for r in identity['sources'] if r['split']=='train' and not (root/'sources'/r['id']/'cache.pt').exists()]
+    if missing:raise FileNotFoundError('L not executed: training split incomplete: '+','.join(missing))
     rt=(ToyRuntime if synthetic else Runtime)(cfg)
     bank=carrier_bank(cfg,rt.device)
     try:
@@ -352,11 +356,12 @@ def report(root,cfg,identity):
         for split in splits:
             source_rows=[r for r in identity['sources'] if r['split']==split]
             n=len(source_rows);complete=0;missing=[];joint3=joint35=peaks=rank3=rank35=0;nullwrong=0;nullmax=[];quality=[];zero=zero_rank=up=up_rank=0
-            background_joint=background_accept=unmarked_background_loses=0;read_seconds=0.
+            background_joint=background_accept=unmarked_background_loses=0;read_seconds=0.;attempted=False
             for source in source_rows:
                 sid=source['id']
                 for arm in b.arms():
                     path=root/route/sid/arm['id']/'evaluation.json'
+                    attempted=attempted or path.exists()
                     rows=a.read(path)['rows'] if path.exists() else []
                     good={r['angle']:r['scores'] for r in rows if r['status']=='completed'}
                     read_seconds+=sum(r.get('read_seconds',0) for r in rows)
@@ -395,6 +400,15 @@ def report(root,cfg,identity):
                 'read_seconds_completed_conditions':read_seconds,
                 'planned_quality_pairs':None if route.startswith('R') else n*5,'completed_quality_pairs':len(quality),'quality_screen_pass':quality_pass,
                 'status':'completed' if not missing else 'incomplete','threshold_status':'not_calibrated; null rank is not FPR'}
+            if not complete:
+                summary['status']='failed_evaluation' if attempted else 'not_executed'
+                for key in ('peak_correct','rank_first_3','joint_peak_rank3','rank_first_35','joint_peak_rank35',
+                    'zero_peak_correct','zero_rank_first3','upright_peak_correct','upright_rank_first3',
+                    'L_joint_peak_rank3_beats_background','L_identity_beats_background_at_label'):
+                    summary[key]=None
+            if not nullmax:
+                summary['unmarked_beats_32wrong']=None;summary['L_unmarked_argmax_not_background']=None
+            if not quality:summary['quality_screen_pass']=None
             summaries.append(summary)
     optimization_gaps=[]
     for path in (root/'W').glob('*/optimization_*/optimization.json'):
@@ -415,10 +429,11 @@ def report(root,cfg,identity):
     try:
         import matplotlib;matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        rows=[r for r in summaries if r['split']=='pilot_dev']
+        rows=[r for r in summaries if r['split']=='pilot_dev' and r['completed_conditions']]
         fig,ax=plt.subplots(figsize=(11,4));ax.bar([r['route'] for r in rows],[r['joint_peak_rank3'] for r in rows],label='Peak + rank1 among 3 identities')
         learning=[r for r in rows if r['route'].startswith('L')]
         ax.bar([r['route'] for r in learning],[r['L_joint_peak_rank3_beats_background'] for r in learning],facecolor='none',edgecolor='black',hatch='///',label='L also beats background class')
+        if not rows:ax.text(.5,.5,'No valid observations; methods not evaluated',ha='center',transform=ax.transAxes)
         ax.set_ylim(0,8);ax.set_ylabel('Count / 8 nonzero curves');ax.set_title('Four-source DEVELOPMENT diagnostic, not generalization');ax.legend(fontsize=8);fig.tight_layout();fig.savefig(root/'comparison.png',dpi=140);plt.close(fig)
     except ImportError:pass
     print(json.dumps({'root':str(root),'routes':[{k:r[k] for k in ('route','split','status','completed_conditions','joint_peak_rank3')} for r in summaries]},indent=2),flush=True)
@@ -427,6 +442,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('stage',choices=['public','prepare','R','CW','L','report']);p.add_argument('--base',type=Path,required=True);p.add_argument('--source',type=Path,required=True);p.add_argument('--synthetic',action='store_true');args=p.parse_args()
     root,cfg,identity=initialize(args.base,args.source,args.synthetic)
     started=time.time();error=None
+    a.atomic_json(root/'execution'/(args.stage+'_started.json'),{'stage':args.stage,'started':started,'status':'started','pid':os.getpid()})
     try:
         if args.stage in ('public','prepare'):prepare_sources(cfg,identity['sources'] if args.stage=='prepare' else [],root,a.atomic_json,args.synthetic)
         elif args.stage=='R':run_r(root,args.source,cfg,identity,args.synthetic)

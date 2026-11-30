@@ -1,6 +1,7 @@
 # 四线快速验证 R / L / W / C
 
-独立候选，授权于2026-11-30。Notebook：`notebooks/CEG_WM_AngleSync_FourRoutes_RLWC_Colab.ipynb`。
+独立候选，授权于2026-11-30。当前修复版Notebook：`notebooks/CEG_WM_AngleSync_FourRoutes_RLWC_MemoryFix_Colab.ipynb`。
+原`CEG_WM_AngleSync_FourRoutes_RLWC_Colab.ipynb`保留，修复版使用独立文件及新的运行身份。
 不改写A/B/B1、旧逐图或旧通用版本；不加载SyncSeal或LF/HF联合检测器。HF原语仅作为固定载波/读取对照。
 
 ## 一次 Run all 的范围
@@ -64,6 +65,8 @@ RGB读取器只看中心192×192窗口，输入RGB及固定高通残差，输出
 固定代码、配置、运行时、来源清单决定新运行身份。环境改变产生新目录。已完成读出和图像不重做；旧失败条目保留，不按分数重试。
 每次W/L更新前落盘预留一次预算；更新后原子保存参数及optimizer。若在两者间硬中断，该次记为未完成且不补额外预算；W报告缺失更新，L不将未完成训练冒充最终检查点。
 阶段异常写入`execution/attempts.jsonl`，Notebook继续其他阶段。手动KeyboardInterrupt会终止子进程，不在后台继续。
+修复版的父进程另写`<stage>.log.process.jsonl`，记录启动、退出码及信号；worker在加载模型前写`execution/<stage>_started.json`，准备进度写`preparation_progress.json`。
+SIGKILL本身不等于确认OOM。没有有效观测时指标为null，状态为`not_executed`或`failed_evaluation`，缺失条件仍保留在原分母。
 CUDA峰值显存、阶段实际墙钟时间、逐条件读时保留；初始化/下载/生成/训练成本应分开阅读，不能只用末端写入前向时间比较总成本。
 
 输出`summary.json`、`comparison.csv`、`readout.csv`、`curves.json`、`comparison.png`；每个路线保留图像、分数、画质、失败；`L_training/`和`W/*/optimization_*/`保留训练/优化记录。
@@ -73,3 +76,11 @@ CUDA峰值显存、阶段实际墙钟时间、逐条件读时保留；初始化/
 显式运行`python -m pytest -o addopts= experiments/angle_sync_four_v1/test_four.py -q`。
 `validate_notebook.py --output <external-dir>`在独立512RGB替代输入上执行整本Notebook，确认所有固定分母及输入只读。
 这些测试不下载真实模型、不调用GPU，不构成方法成功证据。真实Colab验证仍待用户运行。
+
+## 首次真实运行的准备阶段修复
+
+`d9eca06be5ef087f8b7c`没有完成任何评价条件。`public.log`和`prepare.log`均在整套流水线的文本编码器权重分片加载中途结束，没有Python异常或完成记录；R缺`public/empty.pt`，L缺全部32个训练缓存。现有证据与主机内存压力导致终止相符，但旧父进程没有保留退出码，不能确认OOM。
+
+修复版保留全部三个文本编码器，按CLIP-L、CLIP-G、T5依次加载，直接流式加载到GPU；逐提示缓存输出，释放当前编码器后才加载下一个。复用固定diffusers版本的原始编码函数与拼接规则。随后只加载生成Transformer和scheduler，传入缓存条件并返回latent；不在生成进程加载VAE。没有更改采样/写入/训练预算、源清单或评价规则，也没有删T5、量化、改模型或降低分辨率。
+
+独立修复版不导入旧失败指标、不改写旧目录；同一运行时的Hugging Face下载缓存可复用。跨Colab虚拟机不存在的缓存仍需下载。每组件与每来源缓存可续接。CPU测试不证明T4上真实权重的内存容量或梯度阶段可运行。

@@ -8,6 +8,58 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 import core
 
+def text_component(model,tokenizer,prompt,kind,device):
+    """Use the pinned pipeline's exact tokenization/hidden-state rule with one encoder resident."""
+    from diffusers import StableDiffusion3Pipeline
+    view=SimpleNamespace(text_encoder=model,text_encoder_2=model,text_encoder_3=model,
+        tokenizer=tokenizer,tokenizer_2=tokenizer,tokenizer_3=tokenizer,tokenizer_max_length=77)
+    if kind=='t5':
+        embeds=StableDiffusion3Pipeline._get_t5_prompt_embeds(view,[prompt],device=device,max_sequence_length=256)
+        result={'embeds':embeds.detach().cpu()}
+    else:
+        embeds,pooled=StableDiffusion3Pipeline._get_clip_prompt_embeds(view,[prompt],device=device)
+        result={'embeds':embeds.detach().cpu(),'pooled':pooled.detach().cpu()}
+    if not all(torch.isfinite(v).all() for v in result.values()):raise ValueError('Nonfinite text conditioning')
+    return result
+
+def combine_text(first,second,third):
+    clip=torch.cat([first['embeds'],second['embeds']],dim=-1)
+    clip=F.pad(clip,(0,third['embeds'].shape[-1]-clip.shape[-1]))
+    return {'embeds':torch.cat([clip,third['embeds']],dim=-2),
+        'pooled':torch.cat([first['pooled'],second['pooled']],dim=-1)}
+
+def prepare_conditions(cfg,rows,root,atomic_json):
+    """Sequential CLIP-L / CLIP-G / T5, direct-device streamed loading; no DiT/VAE co-resident."""
+    from transformers import CLIPTextModelWithProjection,CLIPTokenizer,T5EncoderModel,T5TokenizerFast
+    dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    jobs=[{'id':'public_empty','prompt':''}]+rows
+    def final(row):return root/'public'/'empty.pt' if row['id']=='public_empty' else root/'conditions'/row['id']/'combined.pt'
+    jobs=[r for r in jobs if not final(r).exists()]
+    if not jobs:return
+    for kind,model_cls,tok_cls,sub,tok_sub in [
+        ('clip1',CLIPTextModelWithProjection,CLIPTokenizer,'text_encoder','tokenizer'),
+        ('clip2',CLIPTextModelWithProjection,CLIPTokenizer,'text_encoder_2','tokenizer_2'),
+        ('t5',T5EncoderModel,T5TokenizerFast,'text_encoder_3','tokenizer_3')]:
+        pending=[r for r in jobs if not (root/'conditions'/r['id']/(kind+'.pt')).exists()]
+        if not pending:continue
+        atomic_json(root/'preparation_progress.json',{'status':'loading_text_encoder','component':kind,'pending_prompts':len(pending),'no_generator_loaded':True})
+        print('Loading only',kind,'directly to GPU; DiT/VAE/other text encoders are not loaded',flush=True)
+        kwargs=dict(revision=cfg['model_revision'],token=os.environ.get('HF_TOKEN'))
+        tokenizer=tok_cls.from_pretrained(cfg['model_id'],subfolder=tok_sub,**kwargs)
+        model=model_cls.from_pretrained(cfg['model_id'],subfolder=sub,torch_dtype=dtype,
+            low_cpu_mem_usage=True,device_map={'':'cuda'},**kwargs).eval().requires_grad_(False)
+        try:
+            for row in pending:
+                with torch.no_grad():component=text_component(model,tokenizer,row['prompt'],kind,torch.device('cuda'))
+                save_tensor(root/'conditions'/row['id']/(kind+'.pt'),component)
+                print('Cached',kind,row['id'],flush=True)
+        finally:
+            del model,tokenizer;clear()
+    for row in jobs:
+        parts=[load_tensor(root/'conditions'/row['id']/(k+'.pt')) for k in ('clip1','clip2','t5')]
+        save_tensor(final(row),combine_text(*parts))
+    atomic_json(root/'preparation_progress.json',{'status':'text_conditions_ready','completed_prompts_this_call':len(jobs)})
+
 def clear():
     gc.collect()
     if torch.cuda.is_available():torch.cuda.empty_cache()
@@ -102,11 +154,15 @@ def prepare_sources(cfg,rows,root,atomic_json,synthetic=False):
     dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
     pending=[r for r in rows if not (root/'sources'/r['id']/'complete.json').exists()]
     if not pending and (root/'public'/'empty.pt').exists():return
-    pipe=StableDiffusion3Pipeline.from_pretrained(cfg['model_id'],revision=cfg['model_revision'],torch_dtype=dtype,token=os.environ.get('HF_TOKEN'))
+    prepare_conditions(cfg,pending,root,atomic_json)
+    if not pending:return
+    # All three encoders have been released. Only the generation transformer/scheduler load here.
+    atomic_json(root/'preparation_progress.json',{'status':'loading_generator_without_text_encoders','pending_sources':len(pending)})
+    pipe=StableDiffusion3Pipeline.from_pretrained(cfg['model_id'],revision=cfg['model_revision'],torch_dtype=dtype,
+        token=os.environ.get('HF_TOKEN'),text_encoder=None,text_encoder_2=None,text_encoder_3=None,
+        tokenizer=None,tokenizer_2=None,tokenizer_3=None,vae=None)
     pipe.enable_model_cpu_offload()
-    with torch.no_grad():
-        pe,ne,pp,np=pipe.encode_prompt(prompt='',prompt_2='',prompt_3='',do_classifier_free_guidance=False,device=pipe._execution_device,max_sequence_length=256)
-        save_tensor(root/'public'/'empty.pt',{'embeds':pe.detach().cpu(),'pooled':pp.detach().cpu()})
+    empty=load_tensor(root/'public'/'empty.pt')
     sch=schedule(dict(pipe.scheduler.config));sigma=float(sch.sigmas[19]);sigma_next=float(sch.sigmas[20])
     atomic_json(root/'public'/'schedule.json',{'scheduler':dict(pipe.scheduler.config),'sigma':sigma,'sigma_next':sigma_next,
         'write_boundary':'after scheduler.step index18, before step index19','sigmas':sch.sigmas.tolist(),'timesteps':sch.timesteps.tolist()})
@@ -114,7 +170,9 @@ def prepare_sources(cfg,rows,root,atomic_json,synthetic=False):
         dest=root/'sources'/row['id'];dest.mkdir(parents=True,exist_ok=True)
         try:
             with torch.no_grad():
-                pe,ne,pp,np=pipe.encode_prompt(prompt=row['prompt'],negative_prompt='',do_classifier_free_guidance=True,device=pipe._execution_device,max_sequence_length=256)
+                encoded=load_tensor(root/'conditions'/row['id']/'combined.pt')
+                pe=encoded['embeds'].to(pipe._execution_device);pp=encoded['pooled'].to(pipe._execution_device)
+                ne=empty['embeds'].to(pipe._execution_device);np=empty['pooled'].to(pipe._execution_device)
                 condition={'embeds':torch.cat([ne,pe]).detach().cpu(),'pooled':torch.cat([np,pp]).detach().cpu()}
                 captured={}
                 def callback(p,i,t,kw):

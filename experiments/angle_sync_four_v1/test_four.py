@@ -51,7 +51,7 @@ def test_missing_conditions_are_not_success(tmp_path):
     summary=m.a.read(root/'summary.json')
     assert summary['scientific_status']=='not_established'
     for route in summary['routes']:
-        assert route['status']=='incomplete' and route['joint_peak_rank3']==0
+        assert route['status']=='not_executed' and route['joint_peak_rank3'] is None
         assert len(route['missing_conditions'])==route['planned_conditions']
 
 def test_L_reader_has_background_not_35_fake_keys():
@@ -92,3 +92,103 @@ def test_real_scheduler_and_tiny_sd3_transformer_gradient():
     assert torch.equal(actual,expected)
     actual.square().mean().backward()
     assert z.grad is not None and torch.isfinite(z.grad).all() and z.grad.norm()>0
+
+
+def test_split_text_matches_original_pipeline_and_latent_only_generation():
+    from types import SimpleNamespace
+    from transformers import CLIPTextConfig,CLIPTextModelWithProjection,T5Config,T5EncoderModel
+    from diffusers import StableDiffusion3Pipeline,SD3Transformer2DModel,FlowMatchEulerDiscreteScheduler
+    from runtime import text_component,combine_text
+    torch.set_num_threads(2);torch.manual_seed(71)
+    class Tokens:
+        model_max_length=77
+        def __call__(self,text,padding=None,max_length=None,**kwargs):
+            if isinstance(text,str):text=[text]
+            ids=torch.zeros(len(text),max_length or 8,dtype=torch.long)
+            for i,value in enumerate(text):ids[i,:3]=torch.tensor([1,3+sum(map(ord,value))%20,2])
+            return SimpleNamespace(input_ids=ids)
+        def batch_decode(self,ids):return ['']*len(ids)
+    def clip(width):return CLIPTextModelWithProjection(CLIPTextConfig(vocab_size=32,hidden_size=width,
+        intermediate_size=24,num_hidden_layers=2,num_attention_heads=2,max_position_embeddings=77,projection_dim=8)).eval()
+    first,second=clip(8),clip(12)
+    third=T5EncoderModel(T5Config(vocab_size=32,d_model=32,d_kv=8,d_ff=48,num_layers=1,num_heads=2,dropout_rate=0)).eval()
+    tok=Tokens()
+    dit=SD3Transformer2DModel(sample_size=8,patch_size=2,in_channels=16,num_layers=1,attention_head_dim=8,
+        num_attention_heads=2,joint_attention_dim=32,caption_projection_dim=16,pooled_projection_dim=16,out_channels=16,pos_embed_max_size=8).eval()
+    pipe=StableDiffusion3Pipeline(transformer=dit,scheduler=FlowMatchEulerDiscreteScheduler(shift=3),vae=None,
+        text_encoder=first,text_encoder_2=second,text_encoder_3=third,tokenizer=tok,tokenizer_2=tok,tokenizer_3=tok)
+    with torch.no_grad():
+        full=pipe.encode_prompt(prompt='fixed scene',prompt_2=None,prompt_3=None,negative_prompt='',device=torch.device('cpu'),max_sequence_length=256)
+        separate=[]
+        for prompt in ('fixed scene',''):
+            separate.append(combine_text(text_component(first,tok,prompt,'clip1','cpu'),
+                text_component(second,tok,prompt,'clip2','cpu'),text_component(third,tok,prompt,'t5','cpu')))
+    for actual,expected in zip((separate[0]['embeds'],separate[1]['embeds'],separate[0]['pooled'],separate[1]['pooled']),full):
+        assert torch.equal(actual,expected)
+    pipe.register_modules(text_encoder=None,text_encoder_2=None,text_encoder_3=None,tokenizer=None,tokenizer_2=None,tokenizer_3=None)
+    pipe.set_progress_bar_config(disable=True)
+    captured={}
+    def callback(p,i,t,kw):
+        if i==18:captured['z18']=kw['latents'].clone()
+        return kw
+    out=pipe(prompt_embeds=full[0],negative_prompt_embeds=full[1],pooled_prompt_embeds=full[2],negative_pooled_prompt_embeds=full[3],
+        height=64,width=64,num_inference_steps=20,guidance_scale=4.5,output_type='latent',callback_on_step_end=callback)
+    assert out.images.shape==captured['z18'].shape==(1,16,8,8)
+    assert torch.isfinite(out.images).all()
+
+
+def test_sequential_loader_one_encoder_and_cache_resume(tmp_path,monkeypatch):
+    import runtime as rt
+    import transformers
+    live=[];loads=[]
+    class Model:
+        def __init__(self,name):
+            assert not live,'More than one encoder resident'
+            live.append(name);self.name=name
+        def eval(self):return self
+        def requires_grad_(self,value):return self
+        def __del__(self):live.remove(self.name)
+    def load(*args,**kwargs):
+        assert kwargs['low_cpu_mem_usage'] and kwargs['device_map']=={'':'cuda'}
+        loads.append(kwargs['subfolder']);return Model(kwargs['subfolder'])
+    for cls in (transformers.CLIPTextModelWithProjection,transformers.T5EncoderModel):monkeypatch.setattr(cls,'from_pretrained',load)
+    for cls in (transformers.CLIPTokenizer,transformers.T5TokenizerFast):monkeypatch.setattr(cls,'from_pretrained',lambda *a,**kw:object())
+    monkeypatch.setattr(torch.cuda,'is_bf16_supported',lambda:False)
+    def component(model,tok,prompt,kind,device):
+        value={'embeds':torch.ones(1,256 if kind=='t5' else 77,32 if kind=='t5' else 8)}
+        if kind!='t5':value['pooled']=torch.ones(1,8)
+        return value
+    monkeypatch.setattr(rt,'text_component',component)
+    rows=[{'id':'train01','prompt':'scene'}]
+    rt.prepare_conditions(m.config(),rows,tmp_path,m.a.atomic_json)
+    assert loads==['text_encoder','text_encoder_2','text_encoder_3'] and not live
+    assert rt.load_tensor(tmp_path/'conditions/train01/combined.pt')['embeds'].shape==(1,333,32)
+    rt.prepare_conditions(m.config(),rows,tmp_path,m.a.atomic_json)
+    assert len(loads)==3
+
+
+def test_dependencies_fail_before_model_load(tmp_path,monkeypatch):
+    root,cfg,identity=m.initialize(tmp_path/'out',tmp_path/'source',True)
+    def forbidden(*args,**kwargs):raise AssertionError('Model should not load')
+    monkeypatch.setattr(m,'ToyRuntime',forbidden)
+    monkeypatch.setattr(m,'valid_source_b',lambda *args:{})
+    for fn,args in ((m.run_r,(root,tmp_path/'source',cfg,identity,True)),
+        (m.run_cw,(root,cfg,identity,True)),(m.run_l,(root,cfg,identity,True))):
+        with pytest.raises(FileNotFoundError):fn(*args)
+
+
+def test_notebook_driver_records_killed_worker(tmp_path):
+    import nbformat,sys
+    NAME='CEG_WM_AngleSync_FourRoutes_RLWC_MemoryFix_Colab.ipynb'
+    REPO=Path(__file__).resolve().parents[2]
+    nb=nbformat.read(REPO/'notebooks'/NAME,as_version=4)
+    setup=next(c.source for c in nb.cells if c.cell_type=='code' and 'def run_command(' in c.source)
+    setup=setup.replace('VALIDATION_ONLY = False','VALIDATION_ONLY = True')
+    setup=setup.replace('/content/angle_sync_four_v1',str(tmp_path/'worker')).replace('/content/drive/MyDrive/CEG-WM/angle-sync-four-routes-v1',str(tmp_path/'out'))
+    namespace={};exec(compile(setup,'notebook_setup','exec'),namespace)
+    log=tmp_path/'killed.log'
+    with pytest.raises(RuntimeError,match='-9.*SIGKILL'):
+        namespace['run_command']([sys.executable,'-c','import os,signal; os.kill(os.getpid(),signal.SIGKILL)'],log)
+    records=[json.loads(line) for line in Path(str(log)+'.process.jsonl').read_text().splitlines()]
+    assert [r['state'] for r in records]==['started','exited']
+    assert records[-1]['returncode']==-9

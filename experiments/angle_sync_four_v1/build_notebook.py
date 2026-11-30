@@ -3,7 +3,7 @@ import ast,base64,hashlib,json,textwrap,zlib
 from pathlib import Path
 import nbformat as nbf
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[1]
-NAME='CEG_WM_AngleSync_FourRoutes_RLWC_Colab.ipynb'
+NAME='CEG_WM_AngleSync_FourRoutes_RLWC_MemoryFix_Colab.ipynb'
 def md(x):return nbf.v4.new_markdown_cell(textwrap.dedent(x).strip())
 def code(x):return nbf.v4.new_code_cell(textwrap.dedent(x).strip()+'\n')
 def build():
@@ -18,10 +18,31 @@ def build():
     raw=json.dumps(files,ensure_ascii=False).encode();payload=base64.b64encode(zlib.compress(raw,9)).decode()
     old=nbf.read(REPO/'notebooks/CEG_WM_AngleSync_StageB_SeparateAngles_Colab.ipynb',as_version=4)
     setup=old.cells[2].source.replace('/content/angle_sync_stage_b_v1','/content/angle_sync_four_v1').replace('CEG-WM/angle-sync-stage-b-v1/runs','CEG-WM/angle-sync-four-routes-v1')
+    setup=setup.replace('READY = False',"os.environ.update({'USE_TF':'0','USE_FLAX':'0','TOKENIZERS_PARALLELISM':'false'})\nREADY = False",1)
+    setup=setup.replace('    try:\n        for line in process.stdout:', '''    import time
+    def process_record(state):
+        record={'state':state,'pid':process.pid,'time':time.time(),'returncode':process.poll()}
+        if log:
+            with open(str(log)+'.process.jsonl','a',encoding='utf-8') as f:f.write(json.dumps(record)+'\\n')
+    process_record('started')
+    try:
+        for line in process.stdout:''')
+    setup=setup.replace('        if process.wait():\n            raise RuntimeError("Worker failed; inspect the redacted output and saved progress.json.")', '''        returncode=process.wait()
+        if returncode:
+            signal_name=''
+            if returncode<0:
+                import signal
+                signal_name=' ('+signal.Signals(-returncode).name+')'
+            raise RuntimeError(f'Worker exited with return code {returncode}{signal_name}; inspect stage log and preparation_progress.json. A signal alone does not prove OOM.')''')
+    setup=setup.replace('    finally:\n        if output:', "    finally:\n        process_record('exited')\n        if output:")
     setup+='\nSOURCE=Path("/content/drive/MyDrive/CEG-WM/angle-sync-stage-b-v1/runs/bbc0aff48318fe805c79")\n'
     env=old.cells[6].source.replace('    from google.colab import drive\n    drive.mount("/content/drive")\n','')
     cells=[md('''
-    # 四线快速可行性验证：R / L / W / C
+    # 四线快速可行性验证：R / L / W / C — 分段加载修复版
+
+    本版调整准备阶段的加载顺序以减少峰值内存；三个文本编码器逐个加载、缓存后释放，再加载生成器。
+    不删除T5、不量化权重、不改分辨率、采样、写入、训练预算或评价规则。关闭无关TensorFlow/Flax导入。
+    保留旧失败运行 `d9eca06be5ef087f8b7c`；本版代码身份不同，自动建立独立结果目录。同一运行时的模型下载缓存继续复用。
 
     **独立新实验；不覆盖 A、B、B1 或之前两个 Notebook。** Run all 将运行四条路线；各路线失败独立记录，其余路线继续。
     四线按阶段顺序使用一张 GPU，不需要四个 GPU。所有代码已内置，无需上传代码、克隆仓库或手工拼装模块。
@@ -29,7 +50,7 @@ def build():
     需要已获 SD3.5 Medium 权限的 Hugging Face 账户及 Colab Secret `HF_TOKEN`。
     先选择 GPU，Run all 并授权挂载 Drive。R 读取已有 B 目录；其余路线会生成新缓存并优化/训练。
     **这是固定预算的快速研究试验，不承诺几分钟完成。** Notebook 打印 GPU 容量并记录实际耗时/峰值显存，不自动降分辨率或改变预算。
-    若运行时容量不足，该阶段失败并保留记录；后续仅加载 VAE 的 L 阶段仍可尝试。
+    若运行时容量不足，该阶段保留失败与进程退出码；缺少训练缓存时L标为未执行，不输出虚假的零成功率。
     '''),code('''
     from google.colab import drive
     drive.mount('/content/drive')
@@ -66,7 +87,8 @@ def build():
     '''),md('''
     ## 环境与权限
     沿用固定diffusers/transformers/accelerate版本；不升级Colab的PyTorch。模型权重共享下载缓存。
-    新生成缓存保留三个文本编码器；R/W/C另用冻结去噪器；L训练进程只加载冻结VAE与小网络。
+    新生成缓存逐个加载三个文本编码器，直接流式加载到GPU；全部释放后才加载去噪器。未在本地执行真实GPU容量验证。
+    R/W/C另用冻结去噪器；L训练进程只加载冻结VAE与小网络。
     '''),code(env),code('''
     STAGE_RESULTS={}
     def run_stage(stage):
@@ -80,7 +102,19 @@ def build():
         if VALIDATION_ONLY:command.append('--synthetic')
         try:
             run_command(command,BASE/(stage+'.log'),env)
-            STAGE_RESULTS[stage]='worker_finished_check_summary_for_missing_units'
+            current=Path(json.loads((BASE/'latest_run.json').read_text())['root'])
+            summary=json.loads((current/'summary.json').read_text())
+            if stage=='public':
+                ok=(current/'public/empty.pt').exists()
+            elif stage=='prepare':
+                ok=summary['completed_source_caches']==summary['planned_generated_source_caches']
+            elif stage=='report':
+                ok=True
+            else:
+                route_names={'R':('R_original','R'),'CW':('CW_original','C','W'),'L':('L_fixed','L')}[stage]
+                ok=all(r['status']=='completed' for r in summary['routes'] if r['route'] in route_names)
+            STAGE_RESULTS[stage]='report_written' if stage=='report' else ('completed' if ok else 'incomplete_check_failures')
+            print('Stage status:',stage,STAGE_RESULTS[stage])
         except Exception as error:
             STAGE_RESULTS[stage]='failed'
             print('Stage failed:',stage,safe_text(error),'Other independent stages will continue. See saved failure records.')

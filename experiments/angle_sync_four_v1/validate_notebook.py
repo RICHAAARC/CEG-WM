@@ -9,6 +9,7 @@ import torch
 import run as m
 from runtime import ToyRuntime
 import core
+NAME='CEG_WM_AngleSync_FourRoutes_RLWC_MemoryFix_Colab.ipynb'
 
 def fixture(path):
     path.mkdir(parents=True,exist_ok=True)
@@ -32,12 +33,12 @@ def fixture(path):
                 m.a.record(dest,'complete.json',['attacked.png','readback.json'])
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--source',type=Path);args=p.parse_args()
     args.output.mkdir(parents=True,exist_ok=True);torch.set_num_threads(2)
-    source=args.output/'source_fixture';fixture(source)
+    source=args.source or args.output/'source_fixture';fixture(source)
     before={str(p.relative_to(source)):m.a.sha(p) for p in source.rglob('*') if p.is_file()}
     repo=Path(__file__).resolve().parents[2]
-    nb=nbformat.read(repo/'notebooks/CEG_WM_AngleSync_FourRoutes_RLWC_Colab.ipynb',as_version=4)
+    nb=nbformat.read(repo/'notebooks'/NAME,as_version=4)
     nb.cells[0].source='# ENGINEERING ONLY; TOY MODELS\n'+nb.cells[0].source
     first=next(c for c in nb.cells if c.cell_type=='code');first.source="print('Engineering fixture: Drive mount bypassed')"
     for cell in nb.cells:
