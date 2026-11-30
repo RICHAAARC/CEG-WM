@@ -1,0 +1,18 @@
+{
+  "stage": "joint_W_C0_C1_fixed16_v1",
+  "source_ids": ["new01", "new02", "new03", "new04"],
+  "updates_per_source": 16,
+  "relative_l2": 0.012,
+  "learning_rate": 0.08,
+  "initial_parameter_scale": 96,
+  "margin": 0.015,
+  "training_wrong_keys_per_bank": 8,
+  "training_key_namespace": "joint-loop-TRAIN-v1-20261130",
+  "quality_global_weight": 100,
+  "quality_local_weight": 100,
+  "reference_wrong_pose_weight": 1,
+  "negative_content_weight": 1,
+  "checkpoint_selection": "final_only",
+  "routes": ["previous_mixture", "joint"],
+  "automatic_expansion": false
+}
