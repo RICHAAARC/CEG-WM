@@ -1,0 +1,19 @@
+{
+  "schema": "angle-sync-four-route-v1",
+  "source_run_id": "bbc0aff48318fe805c79",
+  "model_id": "stabilityai/stable-diffusion-3.5-medium",
+  "model_revision": "b940f670f0eda2d07fbb75229e779da1ad11eb80",
+  "image_size": 512, "patch_size": 192, "downsample": 8,
+  "generation_steps": 20, "injection_step_zero_based": 18,
+  "guidance_scale": 4.5, "max_sequence_length": 256,
+  "relative_l2": 0.012,
+  "angles": [-15,-12,-10,-7,-5,-2,0,2,5,7,10,12,15],
+  "peak_tolerance_degrees": 2,
+  "R": {"model_evaluations": 4, "conditioning": "empty_CFG1", "solver": "two_explicit_midpoint_steps"},
+  "W": {"updates": 16, "learning_rate": 0.08, "training_wrong_keys": 8, "margin": 0.015},
+  "C": {"waves": 24, "frequency_cycles_per_latent_pixel": [0.16,0.32], "reader_radial_band": [0.18,0.55]},
+  "L": {"updates_per_arm": 400, "learning_rate": 0.0003, "checkpoint_selection": "final_only", "train_sources": 32, "new_dev_sources": 4, "test_sources": 12},
+  "quality": {"global_psnr_min": 38, "patch_psnr_min": 32},
+  "seed": 2026113017,
+  "scientific_status": "bounded_development_pilot_not_established"
+}
