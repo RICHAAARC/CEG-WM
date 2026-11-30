@@ -1,0 +1,22 @@
+{
+  "stage": "W_independent_sources_and_angle_tolerance",
+  "prior_run_id": "120a06c72605cf4896b6",
+  "additional_wrong_keys": 128,
+  "additional_key_namespace": "CEG-W-confirm-v1-independent-evaluation-20261130",
+  "offsets": [-2, -1, -0.5, 0, 0.5, 1, 2],
+  "source_seed_start": 2026120400,
+  "scenes": [
+    "orange jellyfish floating inside a dark aquarium",
+    "an airport baggage carousel in a bright empty terminal",
+    "a chessboard with wooden pieces on green felt",
+    "a flock of flamingos wading in a shallow wetland",
+    "an escalator crossing a spacious glass shopping atrium",
+    "a red tractor parked beside freshly plowed farmland",
+    "a spiral concrete staircase viewed from below",
+    "a black grand piano in an art deco lounge",
+    "rows of illuminated server racks in a data center",
+    "salt flats reflecting distant clouds after rainfall",
+    "a tennis net stretched across an empty clay court",
+    "starfish and seaweed in clear coastal tide pools"
+  ]
+}
