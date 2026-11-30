@@ -1,0 +1,14 @@
+{
+  "stage": "joint_strength_no_pixel_penalty_v1",
+  "source_ids": ["new01", "new02", "new03", "new04"],
+  "routes": [
+    {"id":"old_joint_012", "relative_l2":0.012, "pixel_mse_weight":100, "reuse":true},
+    {"id":"no_mse_012", "relative_l2":0.012, "pixel_mse_weight":0, "reuse":false},
+    {"id":"no_mse_024", "relative_l2":0.024, "pixel_mse_weight":0, "reuse":false},
+    {"id":"no_mse_048", "relative_l2":0.048, "pixel_mse_weight":0, "reuse":false}
+  ],
+  "updates_per_source_per_new_route":16,
+  "quality_gate":"human naturalness and prompt fidelity review pending; no PSNR or perceptual-distance gate",
+  "automatic_selection":false,
+  "automatic_expansion":false
+}
