@@ -1,0 +1,18 @@
+{
+  "stage": "C0_C1_limited_coordinate_loop",
+  "source_stage": "W_independent_sources_and_angle_tolerance",
+  "source_ids": ["new01", "new02", "new03", "new04"],
+  "source_run_id": "5ca70e5954cbfb467115",
+  "sync_channel": 10,
+  "mixture_weights": [1, 1, 1],
+  "relative_l2": 0.012,
+  "attack_angles": [0, 10, 9, 11],
+  "candidate_angles": [-10, 0, 10],
+  "max_candidates": 2,
+  "content_key_namespace": "CEG-limited-loop-content-v1-20261130",
+  "content_wrong_key_count": 32,
+  "reference_rule": "strict_rank1_among_original_35; exactly_one_eligible_candidate",
+  "content_rule": "strict_rank1_among_content_and_32_fixed_wrong_keys; diagnostic_only",
+  "optimization_updates": 0,
+  "automatic_expansion": false
+}
