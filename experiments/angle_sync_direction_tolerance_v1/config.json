@@ -1,0 +1,81 @@
+{
+  "stage": "saved_048_direction_ablation_and_residual_tolerance_v1",
+  "source_run": "/content/drive/MyDrive/CEG-WM/angle-sync-strength-confirm-v1/runs/e83a4c494a1696d0831a",
+  "route": ".",
+  "source_ids": [
+    "confirm01",
+    "confirm02",
+    "confirm03",
+    "confirm04",
+    "confirm05",
+    "confirm06",
+    "confirm07",
+    "confirm08",
+    "confirm09",
+    "confirm10",
+    "confirm11",
+    "confirm12"
+  ],
+  "attack_angles": [
+    0,
+    10,
+    9,
+    11,
+    8.7,
+    9.3,
+    10.7,
+    11.3
+  ],
+  "offsets": [
+    -2,
+    -1.5,
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1,
+    1.5,
+    2
+  ],
+  "tie_atol": 0,
+  "baseline_replay_atol": 1e-05,
+  "fine_score": "reference_score_minus_max_other_34_geometry_scores",
+  "boundary_policy": "reject_without_retry",
+  "coarse_reject_policy": "retain_without_search",
+  "automatic_expansion": false,
+  "legacy_angles": [
+    0,
+    10,
+    9,
+    11
+  ],
+  "coarse_angles": [
+    -10,
+    0,
+    10
+  ],
+  "tolerance_attack_angles": [
+    0,
+    10
+  ],
+  "residual_angles": [
+    -3,
+    -2.5,
+    -2,
+    -1.5,
+    -1,
+    -0.75,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    2.5,
+    3
+  ],
+  "probe_worker_sha": "2238ee6194e227709c4584ebf347149b93698bb16f524ca03edfc7992e5ffea5"
+}
