@@ -1,0 +1,11 @@
+{
+  "scope": "CPU surrogate only, not real diffusion evidence",
+  "notebook_cells": 18,
+  "completed_updates": 128,
+  "output_images": 40,
+  "full_blind_detector_runs": 240,
+  "source_files_unchanged": 1101,
+  "resume_files_unchanged": 538,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false
+}

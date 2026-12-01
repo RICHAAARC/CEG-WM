@@ -1,0 +1,24 @@
+{
+  "stage": "blind_coordinate_ABC_vs_AB_reference_v1",
+  "source_run": "/content/drive/MyDrive/CEG-WM/angle-sync-strength-confirm-v1/runs/e83a4c494a1696d0831a",
+  "assignments": [
+    {"source":"confirm01","site":0,"channel":-10},
+    {"source":"confirm02","site":0,"channel":10},
+    {"source":"confirm03","site":1,"channel":-10},
+    {"source":"confirm04","site":1,"channel":10}
+  ],
+  "poses": [
+    {"id":"zero_offcenter_crop","angle":0,"crop":[16,0,512,480]},
+    {"id":"plus10_offcenter_crop","angle":10,"crop":[0,16,480,512]},
+    {"id":"minus10_offcenter_crop","angle":-10,"crop":[24,8,512,488]}
+  ],
+  "relative_l2_union":0.048,
+  "updates_per_source_per_variant":16,
+  "learning_rate":0.08,
+  "margin":0.015,
+  "pixel_mse_weight":0,
+  "public_layout":{"canvas":[512,512],"origin":[256,256],"sites":[[128,128],[384,128]],"latent_window":24,"support_radius_latent":10.5},
+  "public_search":{"angle_bounds":[-12,12],"ABC_scan_angles":[-20,-10,0,10,20],"AB_reference_scan_angles":[-10,0,10],"spatial_stride_pixels":8,"max_proposals":2,"angle_radius":2,"angle_step":0.5,"reference_coarse_xy":[-8,0,8],"reference_polish_xy":[-4,-2,0,2,4]},
+  "diagnostic_joint_tolerances":{"angle_deg":0.5,"marker_px":4,"origin_px":4},
+  "interpretation":"Finite development pilot; no arbitrary-pose coverage or calibrated FPR. Truth is evaluation-only."
+}
