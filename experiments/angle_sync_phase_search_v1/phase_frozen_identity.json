@@ -1,0 +1,9 @@
+{
+  "previous_notebook": "CEG_WM_BlindCoordinate_Crop_Search_Check_Colab.ipynb",
+  "payload_sha256": "cbab3eea53a970bade461975803a8bdb7f584d6fe9a55033fc625dd13b67b1e3",
+  "previous_reader_code": {
+    "run_check.py": "aef8e8a02b131963086974a962e7dd2ed00354a2735326a8063f3dcf8ee09741",
+    "readers.py": "2dec8bf283f31d6b492423b7b6d73d998eeedeaf628ad6873a10434284e8009f",
+    "bootstrap.py": "956bfbd387465334848369410279d5c70ddb0eaed0f326052a81afbca891cc7d"
+  }
+}

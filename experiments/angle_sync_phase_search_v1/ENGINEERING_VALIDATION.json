@@ -1,0 +1,16 @@
+{
+  "scope": "bounded CPU engineering; no pretrained models",
+  "notebook_cells_executed": 14,
+  "predeclared_QA_conditions": 20,
+  "blind_decisions_executed": 40,
+  "writer_variants": 2,
+  "all_five_arms_and_both_keys_covered": true,
+  "production_denominator": 240,
+  "unexecuted_QA_conditions_explicitly_missing": 220,
+  "full_240_execution_verified": false,
+  "selected_baseline_replays_exact": true,
+  "source_files_unchanged": 815,
+  "resume_results_unchanged": 20,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false
+}
