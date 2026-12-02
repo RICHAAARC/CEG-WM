@@ -1,0 +1,749 @@
+{
+  "scope": "CPU nominal-coordinate audit only; no real VAE crop comparison executed",
+  "cases": [
+    {
+      "source": "confirm01",
+      "pose_id": "zero_offcenter_crop",
+      "observed_size": [
+        480,
+        496
+      ],
+      "marker": {
+        "point": [
+          112.0,
+          128.0
+        ],
+        "disk84_edge_clearance": 28.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            16.0,
+            32.0
+          ],
+          [
+            16.0,
+            224.0
+          ],
+          [
+            208.0,
+            32.0
+          ],
+          [
+            208.0,
+            224.0
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          240.0,
+          256.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.0,
+            160.0
+          ],
+          [
+            144.0,
+            352.0
+          ],
+          [
+            336.0,
+            160.0
+          ],
+          [
+            336.0,
+            352.0
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm01",
+      "pose_id": "plus10_offcenter_crop",
+      "observed_size": [
+        496,
+        480
+      ],
+      "marker": {
+        "point": [
+          107.71764087307028,
+          136.17157435580447
+        ],
+        "disk84_edge_clearance": 23.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            -3.494128472126988,
+            58.3002551226578
+          ],
+          [
+            29.846321639923644,
+            247.38334370100176
+          ],
+          [
+            185.58896010621694,
+            24.95980501060717
+          ],
+          [
+            218.92941021826758,
+            214.0428935889511
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          256.0,
+          240.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.7882306548027,
+            162.12868076685334
+          ],
+          [
+            178.12868076685334,
+            351.2117693451973
+          ],
+          [
+            333.87131923314666,
+            128.7882306548027
+          ],
+          [
+            367.2117693451973,
+            317.87131923314666
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm01",
+      "pose_id": "minus10_offcenter_crop",
+      "observed_size": [
+        480,
+        488
+      ],
+      "marker": {
+        "point": [
+          128.17157435580447,
+          99.71764087307028
+        ],
+        "disk84_edge_clearance": 15.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            50.3002551226578,
+            -11.494128472126988
+          ],
+          [
+            16.95980501060717,
+            177.58896010621694
+          ],
+          [
+            239.38334370100176,
+            21.846321639923644
+          ],
+          [
+            206.0428935889511,
+            210.92941021826758
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          232.0,
+          248.0
+        ],
+        "disk84_edge_clearance": 148.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            154.12868076685334,
+            136.7882306548027
+          ],
+          [
+            120.7882306548027,
+            325.87131923314666
+          ],
+          [
+            343.2117693451973,
+            170.12868076685334
+          ],
+          [
+            309.87131923314666,
+            359.2117693451973
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm02",
+      "pose_id": "zero_offcenter_crop",
+      "observed_size": [
+        480,
+        496
+      ],
+      "marker": {
+        "point": [
+          112.0,
+          128.0
+        ],
+        "disk84_edge_clearance": 28.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            16.0,
+            32.0
+          ],
+          [
+            16.0,
+            224.0
+          ],
+          [
+            208.0,
+            32.0
+          ],
+          [
+            208.0,
+            224.0
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          240.0,
+          256.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.0,
+            160.0
+          ],
+          [
+            144.0,
+            352.0
+          ],
+          [
+            336.0,
+            160.0
+          ],
+          [
+            336.0,
+            352.0
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm02",
+      "pose_id": "plus10_offcenter_crop",
+      "observed_size": [
+        496,
+        480
+      ],
+      "marker": {
+        "point": [
+          107.71764087307028,
+          136.17157435580447
+        ],
+        "disk84_edge_clearance": 23.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            -3.494128472126988,
+            58.3002551226578
+          ],
+          [
+            29.846321639923644,
+            247.38334370100176
+          ],
+          [
+            185.58896010621694,
+            24.95980501060717
+          ],
+          [
+            218.92941021826758,
+            214.0428935889511
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          256.0,
+          240.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.7882306548027,
+            162.12868076685334
+          ],
+          [
+            178.12868076685334,
+            351.2117693451973
+          ],
+          [
+            333.87131923314666,
+            128.7882306548027
+          ],
+          [
+            367.2117693451973,
+            317.87131923314666
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm02",
+      "pose_id": "minus10_offcenter_crop",
+      "observed_size": [
+        480,
+        488
+      ],
+      "marker": {
+        "point": [
+          128.17157435580447,
+          99.71764087307028
+        ],
+        "disk84_edge_clearance": 15.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            50.3002551226578,
+            -11.494128472126988
+          ],
+          [
+            16.95980501060717,
+            177.58896010621694
+          ],
+          [
+            239.38334370100176,
+            21.846321639923644
+          ],
+          [
+            206.0428935889511,
+            210.92941021826758
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          232.0,
+          248.0
+        ],
+        "disk84_edge_clearance": 148.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            154.12868076685334,
+            136.7882306548027
+          ],
+          [
+            120.7882306548027,
+            325.87131923314666
+          ],
+          [
+            343.2117693451973,
+            170.12868076685334
+          ],
+          [
+            309.87131923314666,
+            359.2117693451973
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm03",
+      "pose_id": "zero_offcenter_crop",
+      "observed_size": [
+        480,
+        496
+      ],
+      "marker": {
+        "point": [
+          368.0,
+          128.0
+        ],
+        "disk84_edge_clearance": 44.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            272.0,
+            32.0
+          ],
+          [
+            272.0,
+            224.0
+          ],
+          [
+            464.0,
+            32.0
+          ],
+          [
+            464.0,
+            224.0
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          240.0,
+          256.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.0,
+            160.0
+          ],
+          [
+            144.0,
+            352.0
+          ],
+          [
+            336.0,
+            160.0
+          ],
+          [
+            336.0,
+            352.0
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm03",
+      "pose_id": "plus10_offcenter_crop",
+      "observed_size": [
+        496,
+        480
+      ],
+      "marker": {
+        "point": [
+          359.82842564419553,
+          91.71764087307028
+        ],
+        "disk84_edge_clearance": 7.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            248.61665629899827,
+            13.846321639923644
+          ],
+          [
+            281.95710641104887,
+            202.92941021826758
+          ],
+          [
+            437.6997448773422,
+            -19.494128472126988
+          ],
+          [
+            471.04019498939283,
+            169.58896010621694
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          256.0,
+          240.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.7882306548027,
+            162.12868076685334
+          ],
+          [
+            178.12868076685334,
+            351.2117693451973
+          ],
+          [
+            333.87131923314666,
+            128.7882306548027
+          ],
+          [
+            367.2117693451973,
+            317.87131923314666
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm03",
+      "pose_id": "minus10_offcenter_crop",
+      "observed_size": [
+        480,
+        488
+      ],
+      "marker": {
+        "point": [
+          380.2823591269297,
+          144.17157435580447
+        ],
+        "disk84_edge_clearance": 23.71764087307031,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            302.411039893783,
+            32.95980501060717
+          ],
+          [
+            269.07058978173245,
+            222.0428935889511
+          ],
+          [
+            491.49412847212693,
+            66.3002551226578
+          ],
+          [
+            458.15367836007636,
+            255.38334370100176
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          232.0,
+          248.0
+        ],
+        "disk84_edge_clearance": 148.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            154.12868076685334,
+            136.7882306548027
+          ],
+          [
+            120.7882306548027,
+            325.87131923314666
+          ],
+          [
+            343.2117693451973,
+            170.12868076685334
+          ],
+          [
+            309.87131923314666,
+            359.2117693451973
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm04",
+      "pose_id": "zero_offcenter_crop",
+      "observed_size": [
+        480,
+        496
+      ],
+      "marker": {
+        "point": [
+          368.0,
+          128.0
+        ],
+        "disk84_edge_clearance": 44.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            272.0,
+            32.0
+          ],
+          [
+            272.0,
+            224.0
+          ],
+          [
+            464.0,
+            32.0
+          ],
+          [
+            464.0,
+            224.0
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          240.0,
+          256.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.0,
+            160.0
+          ],
+          [
+            144.0,
+            352.0
+          ],
+          [
+            336.0,
+            160.0
+          ],
+          [
+            336.0,
+            352.0
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm04",
+      "pose_id": "plus10_offcenter_crop",
+      "observed_size": [
+        496,
+        480
+      ],
+      "marker": {
+        "point": [
+          359.82842564419553,
+          91.71764087307028
+        ],
+        "disk84_edge_clearance": 7.71764087307028,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            248.61665629899827,
+            13.846321639923644
+          ],
+          [
+            281.95710641104887,
+            202.92941021826758
+          ],
+          [
+            437.6997448773422,
+            -19.494128472126988
+          ],
+          [
+            471.04019498939283,
+            169.58896010621694
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          256.0,
+          240.0
+        ],
+        "disk84_edge_clearance": 140.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            144.7882306548027,
+            162.12868076685334
+          ],
+          [
+            178.12868076685334,
+            351.2117693451973
+          ],
+          [
+            333.87131923314666,
+            128.7882306548027
+          ],
+          [
+            367.2117693451973,
+            317.87131923314666
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    },
+    {
+      "source": "confirm04",
+      "pose_id": "minus10_offcenter_crop",
+      "observed_size": [
+        480,
+        488
+      ],
+      "marker": {
+        "point": [
+          380.2823591269297,
+          144.17157435580447
+        ],
+        "disk84_edge_clearance": 23.71764087307031,
+        "full_192_square_inside": false,
+        "square_corners": [
+          [
+            302.411039893783,
+            32.95980501060717
+          ],
+          [
+            269.07058978173245,
+            222.0428935889511
+          ],
+          [
+            491.49412847212693,
+            66.3002551226578
+          ],
+          [
+            458.15367836007636,
+            255.38334370100176
+          ]
+        ]
+      },
+      "origin": {
+        "point": [
+          232.0,
+          248.0
+        ],
+        "disk84_edge_clearance": 148.0,
+        "full_192_square_inside": true,
+        "square_corners": [
+          [
+            154.12868076685334,
+            136.7882306548027
+          ],
+          [
+            120.7882306548027,
+            325.87131923314666
+          ],
+          [
+            343.2117693451973,
+            170.12868076685334
+          ],
+          [
+            309.87131923314666,
+            359.2117693451973
+          ]
+        ]
+      },
+      "origin_equals_observed_center": false,
+      "scope": "nominal support only; remaining sampling and VAE may spread changes beyond it"
+    }
+  ]
+}

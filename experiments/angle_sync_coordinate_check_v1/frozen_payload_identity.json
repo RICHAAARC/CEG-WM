@@ -1,0 +1,15 @@
+{
+  "notebook": "CEG_WM_BlindCoordinate_ABC_vs_ABReference_Colab.ipynb",
+  "payload_sha256": "0eee36e6539aa9169d4c9f53c223ae010b66df99461c8cc295c8b0bb9f53b415",
+  "python_sha256": {
+    "run_fine.py": "9c528358d4182630f881644711d8b5c6e9fa196614f981cbacae6a018dc9cdf5",
+    "run_probe.py": "2238ee6194e227709c4584ebf347149b93698bb16f524ca03edfc7992e5ffea5",
+    "common.py": "4f3d0e06aae7a18653ea325b3080e233d6dd7b47425da3c1d7ef77650ebcc097",
+    "geometry.py": "361bedc6011bae7db6aacecd446f9f19470b88583011dd72c0bd3edcc12c9dea",
+    "assets.py": "0bb506fa9df21ebe4e8ad1321e343a00b66303c1112bd50a5506b916c00c389f",
+    "blind.py": "2ac7f0c7432a63b282b5c8176e93099536cb099484b5893bd830fb6e1690cbad",
+    "run_coordinate.py": "d191a446d37f4066446333822358cc1a63a213da1725c0d689596a4f6a152d4b",
+    "source_runtime.py": "0d531b8b530fcb020e82bd3fc24e9e0b4835d72c2a72d60620a7a3f3d703b365",
+    "gallery.py": "d11b4daacb716f23b7e3617fa18b875f8601e3fdc6466e7b3caf44271cc002bf"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "CPU surrogate only, no real VAE results",
+  "notebook_cells": 14,
+  "paired_conditions": 240,
+  "blind_decisions": 480,
+  "crop_and_phase_probe_conditions": 24,
+  "baseline_max_abs_error": 0,
+  "source_files_unchanged": 566,
+  "resume_results_unchanged": 240,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false
+}
