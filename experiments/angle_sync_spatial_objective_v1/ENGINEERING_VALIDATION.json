@@ -1,0 +1,32 @@
+{
+  "scope": "bounded CPU synthetic engineering, not scientific evidence",
+  "notebook_cells_executed": 20,
+  "writer_configurations_exercised": 4,
+  "writer_units_executed": 4,
+  "updates_per_executed_writer": 16,
+  "total_updates_executed": 64,
+  "acquisition_conditions_executed": 40,
+  "production_acquisition_denominator": 480,
+  "missing_conditions_explicit": 440,
+  "all_four_routes_five_arms_two_keys_exercised": true,
+  "refinement_conditions_executed": 0,
+  "resume_results_and_images_unchanged": true,
+  "source_files_unchanged": 1101,
+  "old_notebooks_unchanged": true,
+  "anonymous_panels_checked": 20,
+  "real_model_executed": false,
+  "focused_tests": {
+    "scope": "Exact control loss/gradients, union budget, TRAIN separation, frozen scanner equivalence, independent gates, eligible backend and resume",
+    "passed": 10,
+    "failed": 0
+  },
+  "notebook_payload_sha256": "d5e6447d3f69704abb94e71719bd502548a151433253e63c6a5616936f44bf16",
+  "panel_layout_review": "One synthetic panel visually inspected: full image and all three public windows legible; no real-image naturalness conclusion",
+  "report_tables_checked": {
+    "notebook_error_outputs": 0,
+    "markdown_line_counts": [
+      10,
+      6
+    ]
+  }
+}

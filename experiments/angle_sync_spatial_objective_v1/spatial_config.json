@@ -1,0 +1,26 @@
+{
+  "stage": "spatial_competition_objective_2x2_development_v1",
+  "source_run": "/content/drive/MyDrive/CEG-WM/angle-sync-strength-confirm-v1/runs/e83a4c494a1696d0831a",
+  "relative_l2_union": 0.048,
+  "updates_per_source_per_configuration": 16,
+  "learning_rate": 0.08,
+  "identity_margin": 0.015,
+  "spatial_margin": 0.015,
+  "spatial_weight": 1.0,
+  "negative_exclusion_radius_px": 16.0,
+  "training_negative_keys": 8,
+  "evaluation_negative_keys": 32,
+  "training_spatial_views": "reuse existing encoded marker views; full 8px lattice; no added rotations, crops or phases",
+  "configs": [
+    {"id":"AB_local","variant":"AB_reference","objective":"local"},
+    {"id":"AB_spatial","variant":"AB_reference","objective":"spatial"},
+    {"id":"ABC_local","variant":"ABC","objective":"local"},
+    {"id":"ABC_spatial","variant":"ABC","objective":"spatial"}
+  ],
+  "primary_pose": "same assignment theta=C for both routes; AB does not receive C as detector input",
+  "first_stage": {"ABC":"original observed view, all 16 spatial phases", "AB_reference":"frozen -10/0/+10 views, all 16 spatial phases"},
+  "max_proposals": 2,
+  "pixel_mse_weight": 0,
+  "new_source_confirmation": "not included; freeze after development and human quality review before separate 12-source notebook",
+  "automatic_expansion": false
+}
