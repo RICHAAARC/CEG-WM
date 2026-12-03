@@ -1,0 +1,17 @@
+{
+  "scope": "bounded synthetic engineering; no model weights/GPU experiment",
+  "notebook_cells_executed": 22,
+  "completed_writer_units": 2,
+  "updates": 32,
+  "completed_reads": 10,
+  "retained_condition_denominator": 720,
+  "explicit_missing": 710,
+  "incomplete_calibration_blocks_threshold": true,
+  "resume_files_unchanged": 68,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false,
+  "unit_tests_passed": 8,
+  "synthetic_freeze_records": 720,
+  "synthetic_development_rows": 240,
+  "changed_cal_and_development_blocked": true
+}
