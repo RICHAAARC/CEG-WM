@@ -1,0 +1,37 @@
+{
+  "scope": "bounded CPU synthetic engineering, not scientific evidence",
+  "notebook_cells_executed": 20,
+  "writer_configurations_exercised": 4,
+  "writer_units_executed": 4,
+  "updates_per_executed_writer": 16,
+  "total_updates_executed": 64,
+  "acquisition_conditions_executed": 40,
+  "production_acquisition_denominator": 480,
+  "missing_conditions_explicit": 440,
+  "all_four_routes_five_arms_two_keys_exercised": true,
+  "refinement_conditions_executed": 0,
+  "resume_results_and_images_unchanged": true,
+  "source_files_unchanged": 1101,
+  "old_notebooks_unchanged": true,
+  "anonymous_panels_checked": 20,
+  "real_model_executed": false,
+  "response_rows_with_fixed_denominators": 1440,
+  "complete_response_rows": 120,
+  "paired_gap_decomposition_checked": 96,
+  "focused_tests_passed": 16,
+  "notebook_payload_sha256": "bea154ed1dd06db519b68ec7c6c3149bc7bf02f6fce48b138b04c849d7cc63e0",
+  "report_markdown_line_counts": [
+    10,
+    6,
+    14,
+    14
+  ],
+  "legacy_supplement": {
+    "source_unchanged": true,
+    "planned_records": 480,
+    "saved_records": 40,
+    "scope": "Saved v1 CPU results, no model or optimization",
+    "missing_records": 440
+  },
+  "panel_review": "One synthetic panel visually inspected; no real-image naturalness conclusion"
+}
