@@ -1,0 +1,16 @@
+{
+  "scope": "CPU synthetic engineering only; historical comparison uses labeled interface fixture",
+  "notebook_cells_executed": 16,
+  "acquisition_conditions_executed": 120,
+  "acquisition_encoder_calls": 1920,
+  "observed_localization_gate": false,
+  "refinement_conditions_executed": 0,
+  "saved_candidate_and_score_files": 240,
+  "resume_files_unchanged": true,
+  "source_files_unchanged": 808,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false,
+  "unit_tests_cover_gate_pass_and_fail": true,
+  "explicit_unit_tests_passed": 8,
+  "payload_sha256": "b83f901156dcdb9bd57d563e2d33a5018a12160127a33544d448efb20f5fb149"
+}

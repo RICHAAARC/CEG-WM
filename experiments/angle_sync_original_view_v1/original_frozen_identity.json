@@ -1,0 +1,8 @@
+{
+  "previous_payload_sha256": "9c5c1b7a36be35d6332e29f9a41f7fd21a3f8288ff1662298544d42e2ddc2ec4",
+  "previous_reader_code": {
+    "phase_bootstrap.py": "2f751d563e6f1c30065f696bcad3cb8a554262c0d3c40359acd00ff51ca4b224",
+    "phase_reader.py": "4a50ebbeb122901cad8878d92144018565c8d0caf901f65103b445ea78a1732a",
+    "run_phase.py": "5ed028550ebfcf00c5b6692f45338a0a885a2ea6f8ea746c8342a8f416ee5ed2"
+  }
+}
