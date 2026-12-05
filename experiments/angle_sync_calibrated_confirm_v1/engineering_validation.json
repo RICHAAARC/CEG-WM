@@ -1,0 +1,13 @@
+{
+  "scope": "bounded synthetic engineering; no model weights/GPU experiment",
+  "notebook_cells_executed": 20,
+  "completed_writer_units": 2,
+  "updates": 32,
+  "completed_reads": 20,
+  "retained_condition_denominator": 720,
+  "explicit_missing": 700,
+  "frozen_threshold_unchanged": true,
+  "resume_files_unchanged": 54,
+  "old_notebooks_unchanged": true,
+  "real_model_executed": false
+}

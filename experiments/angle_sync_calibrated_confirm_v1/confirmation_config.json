@@ -1,0 +1,31 @@
+{
+  "stage": "matched_spatial_calibrated_twelve_source_confirmation_v1",
+  "calibration_run": "/content/drive/MyDrive/CEG-WM/angle-sync-acceptance-cal-v1/runs/f29f630dc2d397b57f5f",
+  "calibration_asset_sha256": "642b6c8dbf88cc4fb44afce82b025ebe09b8b0baa0d4ada76771b69c37d19541",
+  "calibration_run_sha256": "fce70b7168824e660a108ff5120d0e248c0002e043110e3ef678d5fae281d5dc",
+  "threshold": 0.027525844052433968,
+  "config_ids": ["AB_local", "ABC_spatial"],
+  "relative_l2_union": 0.048,
+  "updates_per_source_per_configuration": 16,
+  "source_seed_start": 2027010200,
+  "wrong_key_namespace": "calibrated-confirm-v1-independent-test-master",
+  "identity_cycle": [[1,10],[0,-10],[1,-10],[0,10]],
+  "scenes": [
+    "an antique pocket watch on a folded paper map",
+    "a silver colander filled with ripe tomatoes",
+    "a red snow shovel leaning against a wooden shed",
+    "a white lighthouse on a rocky headland",
+    "a brown rabbit beside a patch of clover",
+    "a close-up of a violin and bow on velvet",
+    "a stone staircase leading to an iron garden gate",
+    "a green wheelbarrow beside bags of soil",
+    "a plate of croissants beside a porcelain cup",
+    "a row of ceramic jars on a pottery studio shelf",
+    "a small waterfall flowing into a forest pool",
+    "a blue tractor parked beside a hay barn"
+  ],
+  "core_rule": "each route: all 12 marker-only and combined core localizations; all 12 combined calibrated full chains; zero observed null accepts",
+  "null_scope": "main-key unmarked/marker-only/reference-only and wrong-master all five arms; 576 conditions, 12 source clusters",
+  "quality_scope": "separate visual review; no PSNR gate or automatic human-quality pass",
+  "automatic_expansion": false
+}
