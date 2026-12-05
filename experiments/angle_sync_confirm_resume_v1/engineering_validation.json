@@ -1,0 +1,15 @@
+{
+  "scope": "CPU ToyRuntime only; no real model/GPU",
+  "notebook_cells_executed": 20,
+  "copied_committed_steps": 3,
+  "copied_reserved_steps": 4,
+  "new_updates_in_resumed_unit": 13,
+  "final_committed_steps": 16,
+  "total_attempts_with_interruption": 17,
+  "bounded_reads": 20,
+  "full_read_denominator": 720,
+  "all_original_files_unchanged": true,
+  "repeat_resume_files_unchanged": 77,
+  "old_notebooks_unchanged": true,
+  "no_generation_invoked": true
+}
