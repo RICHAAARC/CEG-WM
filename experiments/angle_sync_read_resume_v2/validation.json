@@ -1,0 +1,15 @@
+{
+  "scope": "CPU recovery fixture and notebook structure; no real VAE/Colab run",
+  "frozen_payload_identical": true,
+  "stages": [
+    "inspect",
+    "read",
+    "report",
+    "gallery"
+  ],
+  "interrupted_archived_before_retry": true,
+  "completed_and_failed_unchanged": true,
+  "idempotent_recovery": true,
+  "corrupt_record_rejected": true,
+  "cells_compiled": 9
+}
