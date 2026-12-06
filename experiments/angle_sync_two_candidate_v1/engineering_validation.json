@@ -1,0 +1,12 @@
+{
+  "scope": "bounded CPU ToyRuntime; fixed synthetic scanner, no model/GPU/scientific evidence",
+  "notebook_cells_executed": 19,
+  "cal_conditions": 2,
+  "diagnostic_conditions": 2,
+  "original_single_selector_exact_replay": true,
+  "unique_reject_ambiguity_and_strict_threshold_checked": true,
+  "incomplete_cal_blocks_freeze": true,
+  "inputs_unchanged": true,
+  "resume_archive_and_completed_preservation": true,
+  "new_generation_or_optimization": false
+}
