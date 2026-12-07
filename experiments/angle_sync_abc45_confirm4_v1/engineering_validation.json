@@ -1,0 +1,18 @@
+{
+  "scope": "CPU ToyRuntime, synthetic full-field training term and scanner in notebook; one real scanner arithmetic probe with two phases; not scientific evidence",
+  "notebook_cells_executed": 17,
+  "toy_updates": 64,
+  "synthetic_conditions": 88,
+  "images": 4,
+  "source_unchanged": true,
+  "rotation_sign_checked": true,
+  "support_no_clipping_checked": true,
+  "stored_budget_and_single_window_checked": true,
+  "four_legal_train8_eval32_checked": true,
+  "missing_candidate_not_zero": true,
+  "read_resume_archive_checked": true,
+  "lost_write_attempt_stops_without_budget_extension": true,
+  "frozen_writer_and_geometry_AST_equal": true,
+  "source_roster_fixed": true,
+  "real_model_or_GPU_executed": false
+}
