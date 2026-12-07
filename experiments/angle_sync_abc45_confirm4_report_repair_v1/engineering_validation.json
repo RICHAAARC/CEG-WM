@@ -1,0 +1,13 @@
+{
+  "mixed_dict_none_failure_reproduced": true,
+  "mixed_rows_both_orders_export": true,
+  "failed_rows_retained": true,
+  "missing_scalar_stays_empty": true,
+  "all_frozen_summary_fields_equal": true,
+  "original_evidence_unchanged": true,
+  "notebook_cells_executed": 9,
+  "fixture_read_conditions": 88,
+  "model_calls": 0,
+  "optimization_updates": 0,
+  "scope": "synthetic persisted JSON report regression, not new watermark evidence"
+}
