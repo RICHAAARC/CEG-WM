@@ -1,0 +1,603 @@
+{
+  "scope": "CPU engineering only, no real model/GPU execution",
+  "notebook_cells_executed": 17,
+  "toy_new_images": 6,
+  "committed_updates": 96,
+  "physical_conditions": 32,
+  "key_mode_conditions": 128,
+  "null_key_mode_conditions": 96,
+  "content_path_rows": 384,
+  "budget_same_old_denominator": true,
+  "no_content_not_reallocated": true,
+  "float32_bfloat16_component_caps_and_gradients": true,
+  "crop_feasibility_before_model": [
+    {
+      "case": {
+        "name": "clean",
+        "angle": 0,
+        "crop": [
+          0,
+          0,
+          768,
+          768
+        ]
+      },
+      "observed_size": [
+        768,
+        768
+      ],
+      "expected_visible": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visibility": [
+        {
+          "slot": 1,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 2,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 3,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 4,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 5,
+          "clearance_px": 256.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 6,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 7,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 8,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 9,
+          "clearance_px": 128.0,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        }
+      ],
+      "marker_reference_readwindow_clearance_px": {
+        "marker0": 160.0,
+        "marker1": 160.0,
+        "reference": 288.0
+      },
+      "content_support": [
+        {
+          "slot": 1,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 2,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 3,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 4,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 5,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 6,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 7,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 8,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 9,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        }
+      ],
+      "scope": "public geometry computed before models; VAE RGB influence not compact support"
+    },
+    {
+      "case": {
+        "name": "rotate46",
+        "angle": 46,
+        "crop": [
+          0,
+          0,
+          768,
+          768
+        ]
+      },
+      "observed_size": [
+        768,
+        768
+      ],
+      "expected_visible": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visibility": [
+        {
+          "slot": 1,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 2,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 3,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 4,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 5,
+          "clearance_px": 203.008234137901,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 6,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 7,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 8,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 9,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        }
+      ],
+      "marker_reference_readwindow_clearance_px": {
+        "marker0": 67.26440974132674,
+        "marker1": 67.26440974132674,
+        "reference": 248.25617560342573
+      },
+      "content_support": [
+        {
+          "slot": 1,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 2,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 3,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 4,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 5,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 6,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 7,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 8,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 9,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        }
+      ],
+      "scope": "public geometry computed before models; VAE RGB influence not compact support"
+    },
+    {
+      "case": {
+        "name": "crop_mild",
+        "angle": 46,
+        "crop": [
+          0,
+          0,
+          768,
+          568
+        ]
+      },
+      "observed_size": [
+        768,
+        568
+      ],
+      "expected_visible": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9
+      ],
+      "visibility": [
+        {
+          "slot": 1,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 2,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 3,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 4,
+          "clearance_px": -44.6091245960705,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 5,
+          "clearance_px": 95.08372858124835,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 6,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 7,
+          "clearance_px": -177.98353172419797,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 8,
+          "clearance_px": -39.87029005917702,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 9,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        }
+      ],
+      "marker_reference_readwindow_clearance_px": {
+        "marker0": 45.09695257883004,
+        "marker1": 67.26440974132674,
+        "reference": 48.25617560342573
+      },
+      "content_support": [
+        {
+          "slot": 1,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 2,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 3,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 4,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "partial"
+        },
+        {
+          "slot": 5,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 6,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 7,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_removed"
+        },
+        {
+          "slot": 8,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "partial"
+        },
+        {
+          "slot": 9,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        }
+      ],
+      "scope": "public geometry computed before models; VAE RGB influence not compact support"
+    },
+    {
+      "case": {
+        "name": "crop_strong",
+        "angle": 46,
+        "crop": [
+          0,
+          0,
+          600,
+          568
+        ]
+      },
+      "observed_size": [
+        600,
+        568
+      ],
+      "expected_visible": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "visibility": [
+        {
+          "slot": 1,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 2,
+          "clearance_px": 155.3908754039295,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 3,
+          "clearance_px": 22.016468275802026,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 4,
+          "clearance_px": -44.6091245960705,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 5,
+          "clearance_px": 35.00823413790101,
+          "fully_visible": true,
+          "readable": true,
+          "category": "interior"
+        },
+        {
+          "slot": 6,
+          "clearance_px": -7.870290059177023,
+          "fully_visible": false,
+          "readable": true,
+          "category": "boundary_uncertain"
+        },
+        {
+          "slot": 7,
+          "clearance_px": -177.98353172419797,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 8,
+          "clearance_px": -39.87029005917702,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        },
+        {
+          "slot": 9,
+          "clearance_px": -145.98353172419797,
+          "fully_visible": false,
+          "readable": false,
+          "category": "excluded"
+        }
+      ],
+      "marker_reference_readwindow_clearance_px": {
+        "marker0": 45.09695257883004,
+        "marker1": 67.26440974132674,
+        "reference": 48.25617560342573
+      },
+      "content_support": [
+        {
+          "slot": 1,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 2,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 3,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 4,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "partial"
+        },
+        {
+          "slot": 5,
+          "nonzero_latent_pixels": 82,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 6,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_retained"
+        },
+        {
+          "slot": 7,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "fully_removed"
+        },
+        {
+          "slot": 8,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "partial"
+        },
+        {
+          "slot": 9,
+          "nonzero_latent_pixels": 124,
+          "nominal_support_state": "partial"
+        }
+      ],
+      "scope": "public geometry computed before models; VAE RGB influence not compact support"
+    }
+  ],
+  "visibility_before_content": true,
+  "two_supports_no_conflict": true,
+  "single_copy_and_zero_copy_rules": true,
+  "ambiguous_incompatible_poses_rejected": true,
+  "bounded_coarse_and_fine_reference_search": true,
+  "source_unchanged": true,
+  "selected_pose_report_branch": true,
+  "resume_failure_denominators_and_no_extra_update": true,
+  "rectangular_crop_scanner_padding_checked": true,
+  "geometry_changes_explicit": true,
+  "substitutions": [
+    "ToyRuntime",
+    "local TRAIN spatial surrogate",
+    "fixed synthetic scan",
+    "single refinement offset in notebook; full bounded search separately checked"
+  ]
+}
