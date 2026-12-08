@@ -1,0 +1,144 @@
+{
+  "scope": "CPU engineering only, no real model/GPU execution",
+  "notebook_cells_executed": 17,
+  "toy_new_images": 6,
+  "committed_updates": 96,
+  "physical_conditions": 32,
+  "key_mode_conditions": 128,
+  "null_key_mode_conditions": 96,
+  "content_path_rows": 384,
+  "budget_same_old_denominator": true,
+  "no_content_not_reallocated": true,
+  "float32_bfloat16_component_caps_and_gradients": true,
+  "crop_feasibility_before_model": [
+    {
+      "case": {
+        "name": "clean",
+        "angle": 0,
+        "crop": [
+          0,
+          0,
+          768,
+          768
+        ]
+      },
+      "observed_size": [
+        768,
+        768
+      ],
+      "full_read_windows": {
+        "marker0": true,
+        "marker1": true,
+        "reference": true,
+        "copy1": true,
+        "copy2": true
+      },
+      "expected_visible": [
+        1,
+        2
+      ],
+      "dropped_nominal_support_clearance_px": null,
+      "scope": "geometric support diagnostic, not proof VAE RGB signal has compact support"
+    },
+    {
+      "case": {
+        "name": "rotate46",
+        "angle": 46,
+        "crop": [
+          0,
+          0,
+          768,
+          768
+        ]
+      },
+      "observed_size": [
+        768,
+        768
+      ],
+      "full_read_windows": {
+        "marker0": true,
+        "marker1": true,
+        "reference": true,
+        "copy1": true,
+        "copy2": true
+      },
+      "expected_visible": [
+        1,
+        2
+      ],
+      "dropped_nominal_support_clearance_px": null,
+      "scope": "geometric support diagnostic, not proof VAE RGB signal has compact support"
+    },
+    {
+      "case": {
+        "name": "drop_copy1",
+        "angle": 46,
+        "crop": [
+          16,
+          16,
+          752,
+          524
+        ]
+      },
+      "observed_size": [
+        736,
+        508
+      ],
+      "full_read_windows": {
+        "marker0": true,
+        "marker1": true,
+        "reference": true,
+        "copy1": false,
+        "copy2": true
+      },
+      "expected_visible": [
+        2
+      ],
+      "dropped_nominal_support_clearance_px": 2.239707327623705,
+      "scope": "geometric support diagnostic, not proof VAE RGB signal has compact support"
+    },
+    {
+      "case": {
+        "name": "drop_copy2",
+        "angle": 46,
+        "crop": [
+          16,
+          16,
+          524,
+          752
+        ]
+      },
+      "observed_size": [
+        508,
+        736
+      ],
+      "full_read_windows": {
+        "marker0": true,
+        "marker1": true,
+        "reference": true,
+        "copy1": true,
+        "copy2": false
+      },
+      "expected_visible": [
+        1
+      ],
+      "dropped_nominal_support_clearance_px": 2.239707327623705,
+      "scope": "geometric support diagnostic, not proof VAE RGB signal has compact support"
+    }
+  ],
+  "visibility_before_content": true,
+  "two_visible_require_both": true,
+  "single_copy_and_zero_copy_rules": true,
+  "ambiguous_incompatible_poses_rejected": true,
+  "full81_joint_reference_branches": true,
+  "source_unchanged": true,
+  "resume_failure_denominators_and_no_extra_update": true,
+  "rectangular_crop_scanner_padding_checked": true,
+  "joint_geometry_source_unchanged": true,
+  "substitutions": [
+    "ToyRuntime",
+    "local TRAIN spatial surrogate",
+    "fixed synthetic scan",
+    "single fine-refinement offset; full81 separately checked"
+  ]
+}
