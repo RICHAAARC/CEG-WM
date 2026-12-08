@@ -1,0 +1,18 @@
+{
+  "scope": "CPU toy gradients and synthetic scanner; one bounded actual-scanner arithmetic probe; not scientific evidence",
+  "notebook_cells_executed": 17,
+  "toy_images": 6,
+  "toy_joint_updates": 96,
+  "synthetic_conditions": 56,
+  "channel_rows": 112,
+  "logical_training_tail_calls": 96,
+  "logical_training_encode_calls": 128,
+  "shared_stored_dtype_budget_checked": true,
+  "dual_equal_energy_shares_checked": true,
+  "other_true_marker_not_false_competitor_checked": true,
+  "two_true_proposals_not_ambiguity_checked": true,
+  "mixed_null_csv_and_failed_rows_checked": true,
+  "source_unchanged": true,
+  "read_write_interruption_checked": true,
+  "real_model_or_GPU_executed": false
+}
