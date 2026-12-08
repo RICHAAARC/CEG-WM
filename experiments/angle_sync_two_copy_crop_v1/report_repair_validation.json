@@ -1,0 +1,17 @@
+{
+  "scope": "report-only regression on real saved32 conditions, not new model/GPU execution",
+  "notebook_cells_executed": 7,
+  "physical_conditions": 32,
+  "key_mode_conditions": 128,
+  "content_paths": 384,
+  "committed_updates_preserved": 96,
+  "old_duplicate_key_reproduced_on_selected_records": 2,
+  "all_saved_acceptance_and_strict_decisions_unchanged": true,
+  "future_runner_report_branch_matches_repair": true,
+  "protected_source_files": 53,
+  "source_unchanged": true,
+  "idempotent_repeat": true,
+  "model_calls": 0,
+  "optimization_updates": 0,
+  "newly_generated_images": 0
+}

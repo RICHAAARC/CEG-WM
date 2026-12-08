@@ -125,7 +125,11 @@ def report(root,args):
      det=rec['detections'][key];audit=det['audit'];bd=det['blind']['decisions'][mode];ga=audit['modes'][mode]
      row.update(direct_accept=det['direct']['decisions'][mode]['accepted'],blind_accept=bd['accepted'],oracle_accept=det['oracle']['decisions'][mode]['accepted'],
       blind_status=bd['status'],acceptance_type=bd['acceptance_type'],top2=audit['top2'],strict_full_chain=ga['strict_full_chain'],
-      true_visible=json.dumps(audit['true_visible']),**(ga['selected'] or {}))
+      **(ga['selected'] or {}))
+     # Selected geometry already contains true_visible. Normalize once after
+     # merging, including when there is no selected pose; never pass it twice.
+     row['true_visible']=json.dumps(audit['true_visible'])
+     if 'predicted_visible' in row:row['predicted_visible']=json.dumps(row['predicted_visible'])
      for route in ('direct','blind','oracle'):
       route_data=det[route];decision=route_data['decisions'][mode];idx=decision['selected_index'];selected=route_data['candidates'][idx] if idx is not None else None
       paths.append({**meta,'route':route,'accepted':decision['accepted'],'decision':decision['status'],'acceptance_type':decision['acceptance_type'],

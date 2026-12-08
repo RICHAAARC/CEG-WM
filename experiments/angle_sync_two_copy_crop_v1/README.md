@@ -76,3 +76,13 @@ Colab选择GPU后Run all；挂载原Drive，提供HF_TOKEN，无需上传代码�
 
 `engineering_validation.json`记录17单元CPU notebook执行，6张toy图/96次更新/32物理条件/128密钥模式/384路径，预算与float32/bfloat16梯度、裁剪几何、两份可见必须都过、可见性先于内容、歧义拒绝、两种矩形尺寸实际扫描补齐、失败分母与续跑检查。
 完整CPU流程使用ToyRuntime、局部空间loss替身、固定合成候选及单细调偏移；完整81个联合几何分支另测。这些不是真实VAE、GPU或科学可行性结果。重建：`python experiments/angle_sync_two_copy_crop_v1/build_notebook.py`。
+
+## 已完成运行的报告修复
+
+真实运行`78c0152c79123390fae2`完成6图、96次更新和32个物理读出后，报告的选中姿态分支将`true_visible`作为显式关键字和展开字段传入同一次`dict.update`，引发TypeError。原CPU toy读出未选中盲姿态，没有覆盖这一分支；本次使用全部真实保存记录补上回归。
+
+已有运行只使用`notebooks/CEG_WM_TwoCopy_Crop_ReportRepair_V1_Colab.ipynb`，普通CPU运行时即可。不要为补报告重新运行新版本完整写入Notebook：代码身份改变会生成另一个独立运行。
+
+修复程序独立于模型模块，只读原图像、读出及成本记录，输出到原运行下`report_repair_v1/`。它统一合并选中几何字段后，再序列化可见集合；不更改候选、分数、阈值、接受或严格几何决定。全部旧文件先后校验哈希；外部cache.pt不读取。重复Run all直接复用已完成修复报告。
+
+`report_repair_validation.json`记录真实保存32条件、128密钥模式、384路径的完整7单元报告Notebook执行，成功复现两个选中姿态记录上的旧错误，确认修复后所有接受/严格判据与原记录一致。6张PNG与完成记录哈希匹配，96次更新完整；模型调用、新图生成和优化更新均为0。完整新运行Notebook也同步修复报告分支，原发布提交及已运行结果不覆盖。
