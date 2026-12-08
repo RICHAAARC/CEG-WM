@@ -1,0 +1,43 @@
+{
+  "scope": "CPU engineering only, not new real-VAE readout",
+  "notebook_cells_executed": 15,
+  "physical_conditions": 30,
+  "key_conditions": 60,
+  "null_conditions": 50,
+  "content_path_rows": 240,
+  "new_images": 0,
+  "optimization_updates": 0,
+  "fixed_top2_and_truth_free_interface": true,
+  "rigid_fit_and_order_invariance": true,
+  "all81_constraint_branches_exercised": true,
+  "content_only_after_reference_selection": true,
+  "negative_reference_not_hard_gate": true,
+  "frozen_source_and_driver_integrity": true,
+  "resume_and_failure_denominators": true,
+  "saved_real_proposal_geometry_only": [
+    {
+      "case": "test03/combined/45.5",
+      "eligible": false,
+      "reason": "same_original_site",
+      "fit_angle": null
+    },
+    {
+      "case": "test04/combined/46",
+      "eligible": true,
+      "reason": "eligible",
+      "fit_angle": 45.92903931942206
+    },
+    {
+      "case": "test04/combined/47",
+      "eligible": true,
+      "reason": "eligible",
+      "fit_angle": 46.548157698977974
+    }
+  ],
+  "real_model_or_GPU_executed": false,
+  "full_notebook_substitutions": [
+    "previous CPU toy saved RGB/records",
+    "ToyRuntime encoder",
+    "one refinement offset; full81 branches separately checked"
+  ]
+}
