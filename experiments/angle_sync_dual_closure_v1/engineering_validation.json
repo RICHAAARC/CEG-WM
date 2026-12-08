@@ -1,0 +1,27 @@
+{
+  "scope": "CPU toy notebook; bounded real scanner arithmetic and81 reference-geometry branches; not real-model evidence",
+  "notebook_cells_executed": 17,
+  "toy_images": 4,
+  "toy_joint_updates": 64,
+  "physical_conditions": 30,
+  "key_conditions": 60,
+  "content_path_rows": 180,
+  "candidate_path_rows": 120,
+  "logical_training_tail_calls": 64,
+  "logical_training_encode_calls": 320,
+  "shared_union_budget_checked": true,
+  "three_region_energy_shares_checked": true,
+  "scanner_equivalence_checked": true,
+  "negative_reference_and_boundary_not_content_hard_gate_checked": true,
+  "geometry_classes_before_content_checked": true,
+  "direct_no_center_assumption_checked": true,
+  "source_unchanged": true,
+  "failure_denominators_and_interruption_checked": true,
+  "real_model_or_GPU_executed": false,
+  "full_notebook_CPU_substitutions": [
+    "toy model",
+    "local spatial-loss surrogate",
+    "fixed synthetic scan",
+    "one-angle one-offset refinement"
+  ]
+}
