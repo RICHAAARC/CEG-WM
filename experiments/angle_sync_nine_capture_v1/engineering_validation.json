@@ -1,0 +1,23 @@
+{
+  "scope": "CPU engineering only, no real model or new image",
+  "notebook_cells_executed": 15,
+  "physical_conditions": 78,
+  "key_conditions": 156,
+  "channel_rows": 312,
+  "encoder_calls_toy": 1248,
+  "frozen_scanner_equivalence": "exact marker candidates/top2/phase counts on256px toy RGB, full16 phases and both36-template banks",
+  "interface_no_truth": true,
+  "truth_diagnostics_cannot_rescue_top2": true,
+  "two_correct_markers_not_ambiguous": true,
+  "missing_points_break_intervals": true,
+  "failed_and_interrupted_reads_retained": true,
+  "resume_complete_without_model": true,
+  "source_unchanged": true,
+  "no_backend_writer_or_decoder_called": true,
+  "substitutions": [
+    "saved synthetic RGB",
+    "ToyRuntime",
+    "reduced192px encoder input only for78-condition notebook execution; independent256px scanner equality uses full spatial input"
+  ],
+  "quality": "no new image quality claim; rendered diagnostic figure visually inspected separately"
+}
