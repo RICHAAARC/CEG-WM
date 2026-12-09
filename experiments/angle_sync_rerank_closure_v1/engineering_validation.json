@@ -1,0 +1,25 @@
+{
+  "scope": "CPU engineering only",
+  "real_saved_top2_replays": 156,
+  "full_frozen_reference_curve_equal": [
+    "single",
+    "pair"
+  ],
+  "scalar_cache_resume_without_encoding": true,
+  "notebook_cells_executed": 15,
+  "backend_paths": 312,
+  "key_pairs": 156,
+  "content_null_denominator": 130,
+  "front_end_and_writer_forbidden": true,
+  "source_unchanged": true,
+  "complete_resume_without_model": true,
+  "failed_and_interrupted_paths_retained": true,
+  "substitutions": [
+    "saved synthetic RGB with explicit injected candidate fixture for notebook execution",
+    "ToyRuntime",
+    "reduced reference grid for full312-path orchestration only"
+  ],
+  "real_model_executed": false,
+  "scientific_claim": "none",
+  "visual_inspection": "passed: rendered CPU engineering figure inspected; no scientific result"
+}
