@@ -1,0 +1,23 @@
+{
+  "scope": "CPU engineering and real archived-score replay only; no real VAE/model/GPU run",
+  "notebook_cells_executed": 15,
+  "physical_conditions": 32,
+  "key_mode_conditions": 128,
+  "paths": 384,
+  "null_per_path": 96,
+  "completed_view_encodes_toy": 1,
+  "source_unchanged": true,
+  "real_failure_slot6_support_clearance": 25.753092648557185,
+  "real_old_decisions_replayed": true,
+  "support_or_conflict_changes_decision_checked": true,
+  "pose_classes_scores_frozen": true,
+  "missing_failure_denominators_retained": true,
+  "resume_no_model_or_generation": true,
+  "newly_generated_images": 0,
+  "optimization_updates": 0,
+  "substitutions": [
+    "Previously saved synthetic RGB; one synthetic pose/score boundary fixture",
+    "ToyRuntime encoder",
+    "Copied toy input code manifest updated for report-only source fix; real source hashes checked separately"
+  ]
+}
