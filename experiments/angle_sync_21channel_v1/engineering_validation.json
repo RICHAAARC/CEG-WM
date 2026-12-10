@@ -1,0 +1,48 @@
+{
+  "scope": "CPU engineering only; real SD3.5/Colab execution not performed",
+  "visual": "Inspected public layout PNG; new real images remain pending",
+  "resume": {
+    "status": "passed",
+    "scope": "CPU surrogate only",
+    "completed_resume_zero_model_calls": true,
+    "failed_capture_retained_key_rows": 2,
+    "failed_capture_retained_channel_rows": 42,
+    "channel_rows": 11340,
+    "interrupted_resume": "one committed step plus abandoned reservation, then15 updates; identical final params to uninterrupted16",
+    "no_seventeenth_update": true
+  },
+  "status": "passed",
+  "unit": {
+    "status": "passed",
+    "scope": "CPU tensors/ToyRuntime only; no SD3.5/GPU outcome",
+    "geometry": "all31 nominal supports disjoint;1600-cell old denominator",
+    "budget_dtypes": [
+      "float32",
+      "bfloat16",
+      "float16"
+    ],
+    "scan": "actual16-phase original-view,53-code EVAL bank,both keys; one shared encode per phase",
+    "backend": "full frozen reference grid and exact cache replay equivalence",
+    "planned_physical_conditions": 270,
+    "planned_backend_key_conditions": 60
+  },
+  "notebook": {
+    "status": "passed",
+    "scope": "CPU engineering only, not real SD3.5 or scientific result",
+    "notebook_cells_executed": 17,
+    "toy_images": 4,
+    "committed_updates": 64,
+    "logical_training_encodes": 1536,
+    "physical_conditions": 270,
+    "key_conditions": 540,
+    "backend_key_conditions": 60,
+    "null_denominator": 50,
+    "source_unchanged": true,
+    "substitutions": [
+      "ToyRuntime",
+      "local TRAIN spatial surrogate",
+      "fixed synthetic proposals",
+      "single reference offset"
+    ]
+  }
+}
