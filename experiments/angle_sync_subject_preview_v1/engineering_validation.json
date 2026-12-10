@@ -1,0 +1,29 @@
+{
+  "status": "ENGINEERING_PASS_ONLY",
+  "checks": {
+    "frozen_support_arithmetic": true,
+    "packing_bounds_no_overlap_and_public_ids": true,
+    "whole_support_not_center_and_components_preserved": true,
+    "fixture_preprocessing_and_float_maps": true,
+    "two_unit_outputs_source_integrity_and_resume": true,
+    "map_checkpoint_resume_without_model": true,
+    "failures_retained_no_hidden_retry": true,
+    "no_real_model_forward_or_GPU": true
+  },
+  "preview": "/mnt/d/CodexData/artifacts/subject-preview-engineering-20261210-final/fixture_output/runs/285a1eee892b302d0760/images/test03/preview.png",
+  "real_inference": 0,
+  "watermark_writes": 0,
+  "crop_simulations": 0,
+  "strict_weight_load": {
+    "parameter_count": 90721443,
+    "passed": true,
+    "forward_calls": 0
+  },
+  "notebook_validation": {
+    "schema": true,
+    "code_cells": 6,
+    "embedded_files": 14,
+    "source_payload_match": true
+  },
+  "visual_review": "Synthetic six-panel rendering inspected; no real-image saliency inference or review"
+}

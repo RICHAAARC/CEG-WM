@@ -1,0 +1,78 @@
+{
+  "weight_sha256": "0a6fe2a73ab0532d6d0b8d82849a9760a226df719e3063d09b4149ece6f80fcd",
+  "exclusions": [
+    "No old provider or governance import",
+    "No alternate backbone",
+    "No proxy fallback"
+  ],
+  "weight_md5": "d692e3dd5fa1b9658949d452bebf1cda",
+  "source_files": [
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/__init__.py",
+      "source_relative": "__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/InSPyReNet.py",
+      "source_relative": "InSPyReNet.py",
+      "sha256": "e2f7d66c37b778ab1fce10553604075a54d93691b4612b952d7d44a8388cf42b"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/backbones/__init__.py",
+      "source_relative": "backbones/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/backbones/SwinTransformer.py",
+      "source_relative": "backbones/SwinTransformer.py",
+      "sha256": "6f76d560fec382c8526a7230f4bbd95d122b97bdea44de452586a79f8a5ac41d"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/modules/__init__.py",
+      "source_relative": "modules/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/modules/attention_module.py",
+      "source_relative": "modules/attention_module.py",
+      "sha256": "30e05975d0e8a9ff9f3dddaf0fa278556d16d9f40b4df8f76d193f4de8c8dcae"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/modules/context_module.py",
+      "source_relative": "modules/context_module.py",
+      "sha256": "b5b612e4d86848a3e69b66d89effcc8698e434d6f50270595605c1d42cb844d4"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/modules/decoder_module.py",
+      "source_relative": "modules/decoder_module.py",
+      "sha256": "1a0b8d23cace8f68ceee14f76802af8d8762ce4dff9327a97538d26b7e7f936d"
+    },
+    {
+      "byte_identical": true,
+      "path": "inspyrenet_frozen/modules/layers.py",
+      "source_relative": "modules/layers.py",
+      "sha256": "7f5c6ad133af2234b74ff6d067e95f09022f598abc0d987b8a2d99a1044d66d7"
+    }
+  ],
+  "license": "MIT; LICENSE included; SwinTransformer Microsoft copyright retained",
+  "load_check": {
+    "parameters": 90721443,
+    "strict_state_dict": true,
+    "model_forward_calls": 0,
+    "device": "cpu",
+    "real_subject_inference": false
+  },
+  "archive_source": "/home/richar/projects/CEG-WM/archive/CEG-WM-Archive/runtime/_vendor/transparent_background",
+  "weight_url": "https://github.com/plemeri/transparent-background/releases/download/1.2.12/ckpt_base.pth",
+  "official_repository": "https://github.com/plemeri/transparent-background",
+  "official_head_checked": "6860e05c4c57db8e29127aa78323b77c31b1188b",
+  "source_scope": "Archived files copied byte-for-byte under isolated package name; not claimed byte-identical to current upstream HEAD. Original relative imports and computation unchanged."
+}
