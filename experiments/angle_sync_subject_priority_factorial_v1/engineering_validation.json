@@ -1,0 +1,63 @@
+{
+  "unit": {
+    "status": "passed",
+    "scope": "CPU tensors/ToyRuntime; no diffusion result",
+    "legal_public_identities": 40,
+    "source_marker_counts": [
+      21,
+      21
+    ],
+    "fixed_content_supports_equal": true,
+    "budget_dtypes": [
+      "float32",
+      "bfloat16",
+      "float16"
+    ],
+    "reference_and_content_absolute_caps_unchanged": true,
+    "full_shared_four_bank_scan_encodes": 16,
+    "off_direction_marker_not_success": true,
+    "planned_images": 10,
+    "planned_updates": 160,
+    "front_physical": 540,
+    "front_key_templates": 1260,
+    "backend_key_templates": 140
+  },
+  "resume": {
+    "status": "passed",
+    "scope": "CPU surrogate only",
+    "completed_resume_zero_model_calls": true,
+    "failed_capture_retained_key_rows": 2,
+    "failed_capture_retained_channel_rows": 42,
+    "channel_rows": 26460,
+    "interrupted_resume": "one committed step plus abandoned reservation, then15 updates; identical final params to uninterrupted16",
+    "no_seventeenth_update": true
+  },
+  "reporting": {
+    "status": "passed",
+    "scope": "final reporting and plotting on CPU engineering fixtures only",
+    "channel_pair_rows": 7560,
+    "closure_pair_rows": 40,
+    "real_model_calls": 0,
+    "paired_missing_values_preserved": true
+  },
+  "real_model_run": "not_executed",
+  "quality_review": "pending user Colab outputs",
+  "notebook": {
+    "status": "passed",
+    "scope": "CPU engineering only; no SD3.5/GPU results",
+    "notebook_cells_executed": 17,
+    "toy_images": 10,
+    "committed_updates": 160,
+    "training_encodes": 3840,
+    "front_physical": 540,
+    "front_key_templates": 1260,
+    "backend_key_templates": 140,
+    "source_unchanged": true,
+    "substitutions": [
+      "ToyRuntime",
+      "TRAIN spatial local surrogate",
+      "fixed synthetic proposals",
+      "one reference offset"
+    ]
+  }
+}
