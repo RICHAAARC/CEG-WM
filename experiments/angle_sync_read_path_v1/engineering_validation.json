@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scope": "CPU engineering only; synthetic encoder/images, two-case all-cell execution",
+  "actual_planned_physical": 630,
+  "actual_planned_encodes": 1260,
+  "notebook_cells": 16,
+  "exact_pad_phase0_scanner_replay": true,
+  "exact_coordinate_nearest_phase_replay": true,
+  "fixed_denominator_failure": true,
+  "completed_resume_no_model_calls": true,
+  "source_unchanged": true
+}
