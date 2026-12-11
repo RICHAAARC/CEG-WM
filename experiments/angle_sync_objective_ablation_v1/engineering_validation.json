@@ -1,0 +1,50 @@
+{
+  "unit": {
+    "status": "passed",
+    "scope": "CPU tensor and asset checks only; no SD3.5 execution",
+    "unchanged_budget_writer_and_optimizer": true,
+    "unchanged_reader_and_dependencies": true,
+    "compatible_neighbors_not_suppressed": true,
+    "full_objective_gradients": true,
+    "train_eval_separated": true,
+    "planned_new_images": 8,
+    "planned_updates": 128,
+    "planned_front_physical": 630,
+    "planned_front_keys": 1260,
+    "planned_backend_keys": 140
+  },
+  "notebook": {
+    "status": "passed",
+    "scope": "CPU engineering only; no SD3.5/GPU results",
+    "notebook_cells_executed": 18,
+    "toy_images": 8,
+    "reused_images": 4,
+    "committed_updates": 128,
+    "training_encodes": 3072,
+    "front_physical": 630,
+    "front_key_templates": 1260,
+    "backend_key_templates": 140,
+    "source_unchanged": true,
+    "substitutions": [
+      "ToyRuntime",
+      "TRAIN spatial local surrogate",
+      "fixed synthetic proposals",
+      "one reference offset"
+    ]
+  },
+  "resume": {
+    "status": "passed",
+    "scope": "final runtime CPU engineering only",
+    "repeated_inspect_read_only": true,
+    "completed_resume_zero_model_calls": true,
+    "failure_rows_preserved": 42,
+    "new_update_limit": 16,
+    "resumed_parameters_equal_uninterrupted": true,
+    "abandoned_reservation_recorded": true,
+    "final_report_fixed_keys": 1260,
+    "final_report_core": 30,
+    "final_report_null": 110
+  },
+  "real_model_run": "not_executed; user Colab required",
+  "final_display": "final plot cell executed on synthetic fixture; image rendered for inspection"
+}
