@@ -1,0 +1,19 @@
+{
+  "status": "engineering_checks_passed",
+  "notebook_cells": 15,
+  "all_cells_executed": true,
+  "synthetic_encoder": true,
+  "real_models_loaded": false,
+  "archived_failed_physical_records": 20,
+  "archived_decisions_replayed": 40,
+  "expected_five_pair_entries_now_eligible": true,
+  "label_gate_removed_at_entry_and_refinement": true,
+  "geometry_bounds_and_length_checks": true,
+  "reference_only_selection": true,
+  "multiple_passing_poses_ambiguous": true,
+  "complete_rerun_no_new_work": true,
+  "source_bytes_unchanged": true,
+  "failure_denominator_retained": true,
+  "scope": "Engineering only. Real VAE/140-condition experiment not run.",
+  "frozen_runtime_hashes_match_original": true
+}
